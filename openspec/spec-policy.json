@@ -46,5 +46,5 @@
     ".mov",
     ".avi"
   ],
-  "test_command": ""
+  "test_command": "node --test tests/*.test.mjs"
 }

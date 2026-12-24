@@ -24,6 +24,12 @@ context: |
   - Never bypass local git hooks (`--no-verify`) and never alter `openspec/spec-lock.json`
     by hand.
 
+  Target platform & tech stack:
+  - Runtime & build: Node.js 22+ zero-dependency ESM static site generator (`src/site/*.mjs`).
+  - Tests: Node.js built-in test runner (`node --test tests/*.test.mjs`).
+  - Output: Deterministic static HTML, CSS, JS, SVG, `robots.txt`, `sitemap.xml`, and `.nojekyll` written to gitignored `dist/`.
+  - Hosting: GitHub Pages deployed via GitHub Actions (`actions/deploy-pages@v4`) to `https://platenic.github.io/` (root-relative links for future `platenic.com` custom domain).
+
 rules:
   proposal:
     - "Clearly state the problem, scope (in and out), and affected capabilities."

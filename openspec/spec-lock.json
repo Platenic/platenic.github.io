@@ -1,4 +1,90 @@
 {
   "schema_version": 1,
-  "specs": {}
+  "specs": {
+    "openspec/specs/design-and-interactivity/spec.md": {
+      "code": {
+        "src/site/client.mjs": {
+          "sha256": "2eb6da6b4b79abaf3c112284ff3a71defe2044a35449b4831a449553e0317221"
+        },
+        "src/site/styles.mjs": {
+          "sha256": "81fadd9b7c17f60e67b48c0f9df84c4d6d40741fa0e0ba340760f3dbab9238a2"
+        }
+      },
+      "generated_by": "gemini",
+      "requirements": [
+        "UI-001",
+        "UI-002",
+        "UI-003"
+      ],
+      "spec_sha256": "9f3c5fc233ed488f6713089be0c4e21c89a668ece48f70c4756fe9d5de3ce51c",
+      "tests": {
+        "tests/design-and-interactivity.test.mjs": {
+          "sha256": "ab48af94154f6ec2762cb6a33f631cded43255232aeda849d65b2c39a4cb3d5b",
+          "traced_requirements": [
+            "UI-001",
+            "UI-002",
+            "UI-003"
+          ]
+        }
+      }
+    },
+    "openspec/specs/portfolio-catalog/spec.md": {
+      "code": {
+        "src/site/data.mjs": {
+          "sha256": "c785ce5121aaa4acdeaedf7024004838680aa9732ee0b2ad8a22a2f786bcc67c"
+        },
+        "src/site/icons.mjs": {
+          "sha256": "92b890265e5f4a855e54d7058e97deb1873ff316a0846ddcd0cdc15a0f558a40"
+        }
+      },
+      "generated_by": "gemini",
+      "requirements": [
+        "CAT-001",
+        "CAT-002",
+        "CAT-003"
+      ],
+      "spec_sha256": "328379242bf11a6b469b00d7f669ac335783247735a4386f8db96ccf6ca0cc6d",
+      "tests": {
+        "tests/portfolio-catalog.test.mjs": {
+          "sha256": "f1d244abfe9c9a0ebe487cd5113b3056d5c641519ae54ea6c2cc0c6209def1eb",
+          "traced_requirements": [
+            "CAT-001",
+            "CAT-002",
+            "CAT-003"
+          ]
+        }
+      }
+    },
+    "openspec/specs/static-site-generator/spec.md": {
+      "code": {
+        "src/site/build.mjs": {
+          "sha256": "3825563dfb5eba895891f4a33664bd24887539bc9832087fdbc250ba4d9b4714"
+        },
+        "src/site/render.mjs": {
+          "sha256": "ff38ffaebf423f5853f9daad8b46272cec5519edfa9eed2ea4d6a299e66c3bdb"
+        }
+      },
+      "generated_by": "gemini",
+      "requirements": [
+        "SITE-001",
+        "SITE-002",
+        "SITE-003",
+        "SITE-004",
+        "SITE-005"
+      ],
+      "spec_sha256": "bcfe45cff43e331ed22c6bf916e86edae7c8d5cf3fd4e5e2c4b0dec6e16b2d83",
+      "tests": {
+        "tests/static-site-generator.test.mjs": {
+          "sha256": "3f899ef8adc403c36893f67dc595952e36d6ca4c06790e7023e267ddb51fd120",
+          "traced_requirements": [
+            "SITE-001",
+            "SITE-002",
+            "SITE-003",
+            "SITE-004",
+            "SITE-005"
+          ]
+        }
+      }
+    }
+  }
 }

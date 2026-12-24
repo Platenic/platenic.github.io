@@ -2,7 +2,7 @@
   "schema_version": 1,
   "template_repo": "https://github.com/Platenic/openspec-template.git",
   "template_branch": "main",
-  "synced_commit": "",
+  "synced_commit": "c355312ca8d81c6ec6711c5c5764829af53f318d",
   "template_managed_paths": [
     "AGENTS.md",
     "spec",
