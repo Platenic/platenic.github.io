@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "template_repo": "https://github.com/Platenic/openspec-template.git",
+  "template_branch": "main",
+  "synced_commit": "",
+  "template_managed_paths": [
+    "AGENTS.md",
+    "spec",
+    ".githooks",
+    ".agents/skills",
+    ".github/workflows/spec-semantic-audit.yml",
+    "docs/WORKFLOW.md",
+    "openspec/schemas/spec-as-source",
+    "scripts/setup.sh"
+  ],
+  "merge_carefully_paths": [
+    ".github/workflows/spec-guard.yml",
+    ".github/pull_request_template.md",
+    ".gitattributes",
+    ".vscode/settings.json"
+  ]
+}

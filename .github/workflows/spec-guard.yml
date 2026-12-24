@@ -1,0 +1,16 @@
+name: Spec Guard
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spec-guard:
+    name: Spec Guard
+    uses: Platenic/openspec-guard/.github/workflows/reusable-spec-guard.yml@v1
+    with:
+      runs-on: ubuntu-latest

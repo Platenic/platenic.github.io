@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+if ! command -v openspec-guard >/dev/null 2>&1; then
+  echo "ERROR: 'openspec-guard' CLI is not installed on PATH. See https://github.com/Platenic/openspec-guard for install instructions." >&2
+  exit 127
+fi
+exec openspec-guard --root "$REPO_ROOT" verify --staged

@@ -1,0 +1,94 @@
+name: Template Decoupling Guardrails
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    name: Verify Zero-Python & Technology-Agnostic Template
+    if: github.repository == 'Platenic/openspec-template'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enforce zero Python files, no downstream coupling, and generic config
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          errors = []
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+
+          # 1. Zero .py files in template
+          py_files = [f for f in files if f.endswith(".py")]
+          if py_files:
+              errors.append(f"Template must contain zero .py files, found: {py_files}")
+
+          # 2. No downstream org-specific repos or Apple/Swift coupling
+          forbidden = (
+              "platenic-design-system",
+              "platenic-ios-template",
+              "platenic-macos-template",
+              "platenic-dev",
+              "Platenic/ruler",
+              "Platenic/gauge",
+              "PlatenicDesignSystem",
+              "PlatenicSnapshotSupport",
+              "sync_platenic_",
+              "appstore_preflight",
+              "design_system_lint",
+              "DESIGN_SYSTEM_READ_TOKEN",
+              "xcodebuild",
+              "Package.swift",
+              "swift test",
+          )
+          for rel in files:
+              if rel == ".github/workflows/template-guardrails.yml":
+                  continue
+              p = Path(rel)
+              if not p.is_file():
+                  continue
+              try:
+                  content = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for term in forbidden:
+                  if term in content:
+                      errors.append(f"{rel}: contains forbidden coupling term {term!r}")
+
+          # 3. Generic openspec config & empty test_command
+          policy = json.loads(Path("openspec/spec-policy.json").read_text(encoding="utf-8"))
+          if policy.get("test_command", "") != "":
+              errors.append(f"openspec/spec-policy.json test_command must be empty, got {policy.get('test_command')!r}")
+
+          cfg = Path("openspec/config.yaml").read_text(encoding="utf-8")
+          if "Target platform & tech stack:" in cfg:
+              errors.append("openspec/config.yaml must not contain a hardcoded tech stack.")
+
+          # 4. Template sync manifest points to Platenic/openspec-template with no .py paths
+          manifest = json.loads(Path("openspec/template-sync.json").read_text(encoding="utf-8"))
+          if manifest.get("template_repo") != "https://github.com/Platenic/openspec-template.git":
+              errors.append(f"Unexpected template_repo: {manifest.get('template_repo')!r}")
+          for entry in manifest.get("template_managed_paths", []):
+              if str(entry).endswith(".py") or "scripts/tests" in str(entry):
+                  errors.append(f"template_managed_paths must not vendor Python files/tests: {entry!r}")
+
+          if errors:
+              print("Template guardrail checks FAILED:", file=sys.stderr)
+              for err in errors:
+                  print(f"  - {err}", file=sys.stderr)
+              sys.exit(1)
+          print("Template guardrail checks OK: 0 .py files, technology-agnostic, decoupled.")
+          PY
