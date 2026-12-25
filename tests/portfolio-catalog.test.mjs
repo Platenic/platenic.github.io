@@ -33,7 +33,7 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   assert.equal(Object.isFrozen(APPS), true);
   assert.deepEqual(
     APPS.map((a) => a.slug),
-    ["ruler", "gauge"]
+    ["ruler", "gauge", "stage"]
   );
 
   const ruler = getAppBySlug("  RULER ");
@@ -72,6 +72,25 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
     support: "/gauge/support/",
   });
 
+  const stage = getAppBySlug("stage");
+  assert.ok(stage);
+  assert.equal(stage.platform, "macos");
+  assert.equal(stage.platformLabel, "macOS 26+");
+  assert.equal(stage.category, "Video");
+  assert.equal(
+    stage.deviceRequirement,
+    "Stage requires a Mac with Apple silicon running macOS 26 or later."
+  );
+  assert.equal(
+    stage.privacySummary,
+    "All camera frames, face tracking, and virtual overlays are processed strictly on-device. Stage does not track you or collect personal data."
+  );
+  assert.deepEqual(stage.routes, {
+    detail: "/stage/",
+    privacy: "/stage/privacy/",
+    support: "/stage/support/",
+  });
+
   for (const app of APPS) {
     for (const key of ["slug", "name", "tagline", "summary", "platform", "platformLabel", "category", "deviceRequirement", "privacySummary", "status"]) {
       assert.equal(typeof app[key], "string", `Expected string ${key} on ${app.slug}`);
@@ -99,14 +118,14 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   assert.equal(getAppBySlug(null), null);
   assert.equal(getAppBySlug(""), null);
 
-  assert.equal(filterAppsByPlatform("all").length, 2);
+  assert.equal(filterAppsByPlatform("all").length, 3);
   assert.deepEqual(
     filterAppsByPlatform("  iOS ").map((a) => a.slug),
     ["ruler"]
   );
   assert.deepEqual(
     filterAppsByPlatform("MACOS").map((a) => a.slug),
-    ["gauge"]
+    ["gauge", "stage"]
   );
   assert.deepEqual(filterAppsByPlatform("linux"), []);
   assert.deepEqual(filterAppsByPlatform(null), []);
@@ -137,6 +156,12 @@ test("[CAT-002] Ruler copy avoids internal jargon and Gauge covers core diagnost
   assert.match(gaugeText, /Pause/);
   assert.match(gaugeText, /Resume/);
   assert.match(gaugeText, /Refresh/);
+
+  const stageText = JSON.stringify(getAppBySlug("stage"));
+  for (const term of ["Platenic Stage Camera", "Eyes", "Hair", "Ears", "Body", "Freeze Frame", "Privacy Cover"]) {
+    assert.equal(stageText.includes(term), true, `Missing Stage term: ${term}`);
+  }
+  assert.match(stageText, /virtual audio is not included/i);
 });
 
 test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and reject unknown slugs", () => {
@@ -144,10 +169,12 @@ test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and re
   const favicon = renderFaviconSvg().trim();
   const rulerIcon = renderAppIconSvg("ruler").trim();
   const gaugeIcon = renderAppIconSvg("gauge").trim();
+  const stageIcon = renderAppIconSvg("stage").trim();
   const rulerPreview = renderAppPreviewSvg("ruler").trim();
   const gaugePreview = renderAppPreviewSvg("gauge").trim();
+  const stagePreview = renderAppPreviewSvg("stage").trim();
 
-  for (const svg of [brand, favicon, rulerIcon, gaugeIcon, rulerPreview, gaugePreview]) {
+  for (const svg of [brand, favicon, rulerIcon, gaugeIcon, stageIcon, rulerPreview, gaugePreview, stagePreview]) {
     assert.ok(svg.startsWith("<svg"), "SVG must start with <svg");
     assert.ok(svg.endsWith("</svg>"), "SVG must end with </svg>");
     assert.match(svg, /viewBox="/);
@@ -157,7 +184,11 @@ test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and re
   }
 
   assert.notEqual(rulerIcon, gaugeIcon);
+  assert.notEqual(rulerIcon, stageIcon);
+  assert.notEqual(gaugeIcon, stageIcon);
   assert.notEqual(rulerPreview, gaugePreview);
+  assert.notEqual(rulerPreview, stagePreview);
+  assert.notEqual(gaugePreview, stagePreview);
   assert.match(gaugeIcon, /speedometer/i);
   assert.match(gaugeIcon, /240/);
   assert.equal((gaugeIcon.match(/<path /g) ?? []).length, 4);
@@ -167,6 +198,10 @@ test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and re
   assert.match(gaugePreview, /Excellent/i);
   assert.match(rulerPreview, /3D cuboid/i);
   assert.match(rulerPreview, /cm/);
+  assert.match(stageIcon, /viewfinder/i);
+  for (const token of ["Eyes", "Hair", "Ears", "Body", "Freeze Frame", "Privacy Cover"]) {
+    assert.ok(stagePreview.includes(token), `Stage preview missing: ${token}`);
+  }
 
   assert.throws(() => renderAppIconSvg("missing"), RangeError);
   assert.throws(() => renderAppPreviewSvg("missing"), RangeError);

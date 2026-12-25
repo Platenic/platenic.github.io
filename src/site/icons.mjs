@@ -5,7 +5,7 @@ function normalizeKnownSlug(slug) {
     throw new RangeError(`Unsupported app slug: ${String(slug)}`);
   }
   const normalized = slug.trim().toLowerCase();
-  if (normalized !== "ruler" && normalized !== "gauge") {
+  if (normalized !== "ruler" && normalized !== "gauge" && normalized !== "stage") {
     throw new RangeError(`Unsupported app slug: ${slug}`);
   }
   return normalized;
@@ -97,9 +97,34 @@ function renderGaugeIconSvg() {
   ].join("\n");
 }
 
+function renderStageIconSvg() {
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Stage app icon viewfinder lens">',
+    '  <defs>',
+    '    <radialGradient id="stage-icon-bg" cx="50%" cy="44%" r="68%">',
+    '      <stop offset="0%" stop-color="#0f2544"/>',
+    '      <stop offset="100%" stop-color="#050b16"/>',
+    '    </radialGradient>',
+    '  </defs>',
+    '  <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#stage-icon-bg)" stroke="#00ccf0" stroke-opacity="0.28" stroke-width="1.5"/>',
+    '  <g fill="none" stroke="#4de2fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92">',
+    '    <path d="M22 39V22h17"/>',
+    '    <path d="M81 22h17v17"/>',
+    '    <path d="M22 81v17h17"/>',
+    '    <path d="M81 98h17V81"/>',
+    '  </g>',
+    '  <circle cx="60" cy="60" r="28" fill="#091529" stroke="#00ccf0" stroke-width="4"/>',
+    '  <rect x="44" y="54" width="32" height="12" rx="6" fill="#00ccf0" fill-opacity="0.9"/>',
+    '  <circle cx="69" cy="48" r="4.2" fill="#d9f9ff" fill-opacity="0.95"/>',
+    '</svg>',
+  ].join("\n");
+}
+
 export function renderAppIconSvg(slug) {
   const key = normalizeKnownSlug(slug);
-  return key === "ruler" ? renderRulerIconSvg() : renderGaugeIconSvg();
+  if (key === "ruler") return renderRulerIconSvg();
+  if (key === "gauge") return renderGaugeIconSvg();
+  return renderStageIconSvg();
 }
 
 function renderRulerPreviewSvg() {
@@ -242,7 +267,82 @@ function renderGaugePreviewSvg() {
   ].join("\n");
 }
 
+function renderStagePreviewSvg() {
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Stage virtual camera studio preview">',
+    '  <defs>',
+    '    <linearGradient id="sp-bg" x1="0" y1="0" x2="1" y2="1">',
+    '      <stop offset="0%" stop-color="#0b172a"/>',
+    '      <stop offset="100%" stop-color="#050a13"/>',
+    '    </linearGradient>',
+    '    <radialGradient id="sp-glow" cx="38%" cy="46%" r="48%">',
+    '      <stop offset="0%" stop-color="#00ccf0" stop-opacity="0.20"/>',
+    '      <stop offset="100%" stop-color="#00ccf0" stop-opacity="0"/>',
+    '    </radialGradient>',
+    '  </defs>',
+    '  <rect x="0" y="0" width="640" height="380" rx="22" fill="url(#sp-bg)"/>',
+    '  <rect x="0" y="0" width="640" height="380" rx="22" fill="url(#sp-glow)"/>',
+    '  <!-- Studio window frame -->',
+    '  <rect x="24" y="22" width="592" height="336" rx="16" fill="#091526" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2"/>',
+    '  <!-- Left preview canvas -->',
+    '  <rect x="40" y="64" width="356" height="240" rx="12" fill="#06101f" stroke="#00ccf0" stroke-opacity="0.26"/>',
+    '  <!-- Status pill -->',
+    '  <rect x="40" y="34" width="166" height="22" rx="11" fill="#0c1c33" stroke="#30d158" stroke-opacity="0.45"/>',
+    '  <circle cx="54" cy="45" r="4" fill="#30d158"/>',
+    '  <text x="64" y="49" fill="#d8f5df" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">Virtual Camera Active</text>',
+    '  <!-- Stylized person silhouette with per-part overlay motifs -->',
+    '  <path d="M150 302 C156 242, 280 242, 286 302" fill="#00ccf0" fill-opacity="0.18" stroke="#00ccf0" stroke-width="2"/>',
+    '  <ellipse cx="218" cy="184" rx="44" ry="52" fill="#132946" stroke="#4de2fb" stroke-opacity="0.55" stroke-width="1.5"/>',
+    '  <!-- Hair halo overlay -->',
+    '  <ellipse cx="218" cy="126" rx="42" ry="12" fill="none" stroke="#ff9f0a" stroke-width="3.5"/>',
+    '  <!-- Ears headphones overlay -->',
+    '  <ellipse cx="170" cy="184" rx="10" ry="20" fill="#0b1728" stroke="#00ccf0" stroke-width="3"/>',
+    '  <ellipse cx="266" cy="184" rx="10" ry="20" fill="#0b1728" stroke="#00ccf0" stroke-width="3"/>',
+    '  <!-- Eyes visor overlay -->',
+    '  <rect x="184" y="168" width="68" height="18" rx="9" fill="#00ccf0" fill-opacity="0.9"/>',
+    '  <!-- Bottom preview controls -->',
+    '  <rect x="40" y="316" width="84" height="26" rx="8" fill="#00ccf0" fill-opacity="0.2" stroke="#00ccf0" stroke-opacity="0.5"/>',
+    '  <text x="82" y="333" text-anchor="middle" fill="#7be8fb" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">Mirror</text>',
+    '  <rect x="132" y="316" width="96" height="26" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>',
+    '  <text x="180" y="333" text-anchor="middle" fill="#dce8f5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">Freeze Frame</text>',
+    '  <rect x="236" y="316" width="102" height="26" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>',
+    '  <text x="287" y="333" text-anchor="middle" fill="#dce8f5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">Privacy Cover</text>',
+    '  <!-- Right inspector sidebar -->',
+    '  <rect x="412" y="34" width="188" height="308" rx="12" fill="#0d1b30" stroke="#ffffff" stroke-opacity="0.12"/>',
+    '  <text x="428" y="58" fill="#9fb2c8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700">BODY PART</text>',
+    '  <g transform="translate(426 68)">',
+    '    <rect width="160" height="26" rx="8" fill="#07111f" stroke="#ffffff" stroke-opacity="0.12"/>',
+    '    <rect x="3" y="3" width="38" height="20" rx="6" fill="#00ccf0" fill-opacity="0.25"/>',
+    '    <text x="22" y="16" text-anchor="middle" fill="#00ccf0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700">Eyes</text>',
+    '    <text x="61" y="16" text-anchor="middle" fill="#b4c4d8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600">Hair</text>',
+    '    <text x="100" y="16" text-anchor="middle" fill="#b4c4d8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600">Ears</text>',
+    '    <text x="139" y="16" text-anchor="middle" fill="#b4c4d8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600">Body</text>',
+    '  </g>',
+    '  <rect x="426" y="110" width="76" height="44" rx="10" fill="#00ccf0" fill-opacity="0.18" stroke="#00ccf0" stroke-opacity="0.55"/>',
+    '  <text x="464" y="136" text-anchor="middle" fill="#7be8fb" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">Visor</text>',
+    '  <rect x="510" y="110" width="76" height="44" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>',
+    '  <text x="548" y="136" text-anchor="middle" fill="#dce8f5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">Shades</text>',
+    '  <rect x="426" y="162" width="76" height="44" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>',
+    '  <text x="464" y="188" text-anchor="middle" fill="#dce8f5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">Glow</text>',
+    '  <rect x="510" y="162" width="76" height="44" rx="10" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>',
+    '  <text x="548" y="188" text-anchor="middle" fill="#dce8f5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">Pixel Bar</text>',
+    '  <text x="428" y="232" fill="#9fb2c8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700">TINT</text>',
+    '  <circle cx="438" cy="252" r="9" fill="#00ccf0" stroke="#ffffff" stroke-width="2"/>',
+    '  <circle cx="464" cy="252" r="9" fill="#ff9f0a"/>',
+    '  <circle cx="490" cy="252" r="9" fill="#9d5cf9"/>',
+    '  <circle cx="516" cy="252" r="9" fill="#30d158"/>',
+    '  <circle cx="542" cy="252" r="9" fill="#ff453a"/>',
+    '  <text x="428" y="286" fill="#9fb2c8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700">INTENSITY</text>',
+    '  <rect x="426" y="298" width="160" height="6" rx="3" fill="#ffffff" fill-opacity="0.12"/>',
+    '  <rect x="426" y="298" width="132" height="6" rx="3" fill="#00ccf0"/>',
+    '  <circle cx="558" cy="301" r="7" fill="#ffffff"/>',
+    '</svg>',
+  ].join("\n");
+}
+
 export function renderAppPreviewSvg(slug) {
   const key = normalizeKnownSlug(slug);
-  return key === "ruler" ? renderRulerPreviewSvg() : renderGaugePreviewSvg();
+  if (key === "ruler") return renderRulerPreviewSvg();
+  if (key === "gauge") return renderGaugePreviewSvg();
+  return renderStagePreviewSvg();
 }

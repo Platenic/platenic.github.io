@@ -188,6 +188,86 @@ export const APPS = deepFreeze([
       },
     ],
   },
+  {
+    slug: "stage",
+    name: "Stage",
+    tagline: "Virtual camera studio with independent overlays for your Mac.",
+    summary:
+      "Transform your webcam feed with independent virtual overlays for Eyes, Hair, Ears, and Body — all processed on-device and broadcast to FaceTime, Zoom, Teams, Meet, and OBS.",
+    platform: "macos",
+    platformLabel: "macOS 26+",
+    category: "Video",
+    deviceRequirement:
+      "Stage requires a Mac with Apple silicon running macOS 26 or later.",
+    privacySummary:
+      "All camera frames, face tracking, and virtual overlays are processed strictly on-device. Stage does not track you or collect personal data.",
+    status: "In Development",
+    routes: {
+      detail: "/stage/",
+      privacy: "/stage/privacy/",
+      support: "/stage/support/",
+    },
+    features: [
+      {
+        title: "Independent Per-Part Overlays",
+        description:
+          "Customize Eyes, Hair, Ears, and Body independently with distinct styles, color tints, and intensity sliders — mix and match or reset any part individually.",
+      },
+      {
+        title: "System Virtual Camera",
+        description:
+          "Exposes Platenic Stage Camera through macOS CoreMediaIO so FaceTime, Zoom, Microsoft Teams, Google Meet, Discord, and OBS can select Stage directly.",
+      },
+      {
+        title: "Studio Window & Menu Bar Controls",
+        description:
+          "Fine-tune overlays in the live Stage Studio window and toggle Freeze Frame, Privacy Cover, or individual body-part overlays straight from the menu bar.",
+      },
+      {
+        title: "Mirror, Freeze Frame & Privacy Cover",
+        description:
+          "Flip your feed horizontally, freeze a moment on screen, or drop in a Platenic standby Privacy Cover in one click whenever you need to step away.",
+      },
+      {
+        title: "On-Device Person Tracking",
+        description:
+          "Tracks face landmarks and body regions smoothly on your Mac with temporal smoothing and dropout hold frames, with zero cloud uploads or accounts.",
+      },
+      {
+        title: "Feedback-Loop Protection",
+        description:
+          "Automatically excludes Platenic Stage Camera from the input camera picker so you can never accidentally route the virtual output back into itself.",
+      },
+    ],
+    privacyHighlights: [
+      "All camera frames, face tracking, and overlay rendering stay strictly on your Mac.",
+      "Zero analytics SDKs, advertising identifiers, cloud processing, or third-party trackers.",
+      "No user accounts, recordings, or personal data collection of any kind.",
+      "Overlay preferences are stored locally on-device using standard system preferences.",
+    ],
+    faqs: [
+      {
+        question: "Which Macs are supported by Stage?",
+        answer:
+          "Stage requires a Mac with Apple silicon running macOS 26 or later.",
+      },
+      {
+        question: "How do I enable Platenic Stage Camera in Zoom, FaceTime, or Meet?",
+        answer:
+          "Click Enable Virtual Camera in Stage Studio and approve the Camera Extension in System Settings under Login Items & Extensions. Then pick Platenic Stage Camera in your video call app.",
+      },
+      {
+        question: "Can I style Eyes, Hair, Ears, and Body separately?",
+        answer:
+          "Yes. Each body part has its own enable toggle, style catalog, color tint preset, and intensity slider, so changing one part never affects the others.",
+      },
+      {
+        question: "Does Stage upload my video or include a virtual microphone?",
+        answer:
+          "No video ever leaves your Mac — everything runs strictly on-device. Stage v1 focuses solely on the virtual camera; virtual audio is not included.",
+      },
+    ],
+  },
 ]);
 
 export function getAppBySlug(slug) {
