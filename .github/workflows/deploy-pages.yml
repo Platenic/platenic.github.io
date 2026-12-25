@@ -31,7 +31,7 @@ jobs:
         run: node --test tests/*.test.mjs
 
       - name: Build static site
-        run: node src/site/build.mjs --out dist
+        run: node src/site/build.mjs --out dist --origin https://platenic.com
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
