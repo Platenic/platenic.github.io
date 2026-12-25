@@ -5,7 +5,7 @@ function normalizeKnownSlug(slug) {
     throw new RangeError(`Unsupported app slug: ${String(slug)}`);
   }
   const normalized = slug.trim().toLowerCase();
-  if (normalized !== "ruler" && normalized !== "gauge" && normalized !== "stage") {
+  if (normalized !== "ruler" && normalized !== "gauge" && normalized !== "stage" && normalized !== "sentry") {
     throw new RangeError(`Unsupported app slug: ${slug}`);
   }
   return normalized;
@@ -120,11 +120,32 @@ function renderStageIconSvg() {
   ].join("\n");
 }
 
+function renderSentryIconSvg() {
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Sentry camera aperture shield icon">',
+    '  <defs>',
+    '    <radialGradient id="sentry-icon-bg" cx="50%" cy="40%" r="68%">',
+    '      <stop offset="0%" stop-color="#0f2544"/>',
+    '      <stop offset="100%" stop-color="#050b16"/>',
+    '    </radialGradient>',
+    '  </defs>',
+    '  <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#sentry-icon-bg)" stroke="#00ccf0" stroke-opacity="0.28" stroke-width="1.5"/>',
+    '  <path d="M60 18 L92 30 V58 C92 78 78 94 60 102 C42 94 28 78 28 58 V30 Z" fill="#091529" fill-opacity="0.72" stroke="#4de2fb" stroke-width="3" stroke-linejoin="round"/>',
+    '  <path d="M36 42 A32 32 0 0 1 84 42" fill="none" stroke="#00ccf0" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>',
+    '  <circle cx="60" cy="58" r="18" fill="#071222" stroke="#00ccf0" stroke-width="3.6"/>',
+    '  <circle cx="60" cy="58" r="7" fill="#00ccf0"/>',
+    '  <circle cx="66" cy="52" r="2.6" fill="#d9f9ff"/>',
+    '  <circle cx="82" cy="36" r="4" fill="#30d158"/>',
+    '</svg>',
+  ].join("\n");
+}
+
 export function renderAppIconSvg(slug) {
   const key = normalizeKnownSlug(slug);
   if (key === "ruler") return renderRulerIconSvg();
   if (key === "gauge") return renderGaugeIconSvg();
-  return renderStageIconSvg();
+  if (key === "stage") return renderStageIconSvg();
+  return renderSentryIconSvg();
 }
 
 function renderRulerPreviewSvg() {
@@ -340,9 +361,66 @@ function renderStagePreviewSvg() {
   ].join("\n");
 }
 
+function renderSentryPreviewSvg() {
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Sentry security camera and Event Library preview">',
+    '  <defs>',
+    '    <linearGradient id="se-bg" x1="0" y1="0" x2="1" y2="1">',
+    '      <stop offset="0%" stop-color="#0b172a"/>',
+    '      <stop offset="100%" stop-color="#050a13"/>',
+    '    </linearGradient>',
+    '    <radialGradient id="se-glow" cx="38%" cy="46%" r="50%">',
+    '      <stop offset="0%" stop-color="#00ccf0" stop-opacity="0.18"/>',
+    '      <stop offset="100%" stop-color="#00ccf0" stop-opacity="0"/>',
+    '    </radialGradient>',
+    '  </defs>',
+    '  <rect x="0" y="0" width="640" height="380" rx="22" fill="url(#se-bg)"/>',
+    '  <rect x="0" y="0" width="640" height="380" rx="22" fill="url(#se-glow)"/>',
+    '  <rect x="24" y="22" width="592" height="336" rx="16" fill="#091526" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.2"/>',
+    '  <!-- Live camera status pill -->',
+    '  <rect x="44" y="40" width="224" height="30" rx="15" fill="#06101f" stroke="#30d158" stroke-opacity="0.55"/>',
+    '  <circle cx="62" cy="55" r="4.5" fill="#30d158"/>',
+    '  <text x="74" y="59" fill="#d8f5df" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">Armed · Medium · BLE Ready</text>',
+    '  <!-- Camera viewfinder -->',
+    '  <rect x="44" y="86" width="332" height="202" rx="14" fill="#050d1a" stroke="#00ccf0" stroke-opacity="0.28"/>',
+    '  <g fill="none" stroke="#4de2fb" stroke-width="2.6" stroke-linecap="round">',
+    '    <path d="M62 122V104h18"/>',
+    '    <path d="M340 104h18v18"/>',
+    '    <path d="M62 252v18h18"/>',
+    '    <path d="M340 270h18v-18"/>',
+    '  </g>',
+    '  <circle cx="210" cy="187" r="46" fill="#0b1a30" stroke="#00ccf0" stroke-width="3"/>',
+    '  <circle cx="210" cy="187" r="18" fill="#00ccf0" fill-opacity="0.88"/>',
+    '  <circle cx="222" cy="175" r="6" fill="#e6f9fd"/>',
+    '  <!-- Bottom control bar -->',
+    '  <rect x="44" y="302" width="332" height="40" rx="14" fill="#0d1b30" stroke="#ffffff" stroke-opacity="0.14"/>',
+    '  <rect x="54" y="309" width="96" height="26" rx="10" fill="#00ccf0" fill-opacity="0.22" stroke="#00ccf0" stroke-opacity="0.5"/>',
+    '  <text x="102" y="326" text-anchor="middle" fill="#7be8fb" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700">Disarm</text>',
+    '  <text x="210" y="326" text-anchor="middle" fill="#ff736b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700">Record Clip</text>',
+    '  <text x="320" y="326" text-anchor="middle" fill="#c6d7eb" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600">Remote</text>',
+    '  <!-- Right Event Library sidebar -->',
+    '  <rect x="394" y="40" width="204" height="302" rx="14" fill="#0d1b30" stroke="#ffffff" stroke-opacity="0.12"/>',
+    '  <text x="412" y="66" fill="#eaf4ff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">Event Library</text>',
+    '  <rect x="412" y="80" width="168" height="62" rx="12" fill="#07111f" stroke="#00ccf0" stroke-opacity="0.35"/>',
+    '  <circle cx="430" cy="102" r="5" fill="#00ccf0"/>',
+    '  <text x="442" y="106" fill="#eaf4ff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">Motion</text>',
+    '  <text x="564" y="106" text-anchor="end" fill="#7be8fb" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">30s</text>',
+    '  <text x="422" y="128" fill="#9fb2c8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5">Local sandbox · Video</text>',
+    '  <rect x="412" y="154" width="168" height="62" rx="12" fill="#07111f" stroke="#30d158" stroke-opacity="0.35"/>',
+    '  <circle cx="430" cy="176" r="5" fill="#30d158"/>',
+    '  <text x="442" y="180" fill="#eaf4ff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">Bluetooth</text>',
+    '  <text x="564" y="180" text-anchor="end" fill="#63e284" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">15s</text>',
+    '  <text x="422" y="202" fill="#9fb2c8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5">BLE Remote trigger</text>',
+    '  <rect x="412" y="232" width="168" height="32" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>',
+    '  <text x="496" y="252" text-anchor="middle" fill="#c6d7eb" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">No Photos Access</text>',
+    '</svg>',
+  ].join("\n");
+}
+
 export function renderAppPreviewSvg(slug) {
   const key = normalizeKnownSlug(slug);
   if (key === "ruler") return renderRulerPreviewSvg();
   if (key === "gauge") return renderGaugePreviewSvg();
-  return renderStagePreviewSvg();
+  if (key === "stage") return renderStagePreviewSvg();
+  return renderSentryPreviewSvg();
 }

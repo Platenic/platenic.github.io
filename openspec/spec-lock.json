@@ -31,22 +31,22 @@
     "openspec/specs/portfolio-catalog/spec.md": {
       "code": {
         "src/site/data.mjs": {
-          "sha256": "8d50fab5de8dd33f65d566f45f49f39358c5457571d18d9cb4bd8ab12b815667"
+          "sha256": "151690fec5792dfb698180072f570683b528c83c11677a57b8ea90e8159b36e1"
         },
         "src/site/icons.mjs": {
-          "sha256": "4ca1f863239a9826daf9f22f5f858bf74d46ed95cec2d0ae6ff0f3f770760ac9"
+          "sha256": "371a63a520a2698ee2974f7f172489ccaaf66c6bf1bd9a145c01c28353d44782"
         }
       },
-      "generated_by": "gemini",
+      "generated_by": "antigravity",
       "requirements": [
         "CAT-001",
         "CAT-002",
         "CAT-003"
       ],
-      "spec_sha256": "99a0dc797f69abca30fd0016c0d7a3de11c1e52b29048e783e5149c63ee72fb6",
+      "spec_sha256": "769eda46200a4802181473b785caa251dba3d99882a5b396a5c034c97ce03e4d",
       "tests": {
         "tests/portfolio-catalog.test.mjs": {
-          "sha256": "9fe54e9cb7613f0e69cbf329d9156f9a5968dfad2cff10355eaf405e661784be",
+          "sha256": "9f8e102473ab48131022192eef8729098497b2c49aece75784279c7b8bbbc17d",
           "traced_requirements": [
             "CAT-001",
             "CAT-002",
@@ -64,7 +64,7 @@
           "sha256": "ff38ffaebf423f5853f9daad8b46272cec5519edfa9eed2ea4d6a299e66c3bdb"
         }
       },
-      "generated_by": "gemini",
+      "generated_by": "antigravity",
       "requirements": [
         "SITE-001",
         "SITE-002",
@@ -72,10 +72,10 @@
         "SITE-004",
         "SITE-005"
       ],
-      "spec_sha256": "a7262f1a36e1c151ac91c61ea30a4ee854954ca9c1b0b80b6d719afcc3b94bdb",
+      "spec_sha256": "50edbab10bf9a5179094a910adbe2cc6d53bcc84bc6a0747c7d510a2fc7fd47c",
       "tests": {
         "tests/static-site-generator.test.mjs": {
-          "sha256": "0884dd538a9469827112ed05ee974cfee7f41537fa5eb15fb64009f87a77c2a1",
+          "sha256": "a001f26fe8b29763314676d24b168ed0b58fc24b0af27f2f59dc99e39dbae1d2",
           "traced_requirements": [
             "SITE-001",
             "SITE-002",

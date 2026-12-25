@@ -268,6 +268,86 @@ export const APPS = deepFreeze([
       },
     ],
   },
+  {
+    slug: "sentry",
+    name: "Sentry",
+    tagline: "Private motion and Bluetooth security camera for iPhone and iPad.",
+    summary:
+      "Turn an iPhone or iPad into an on-device security camera triggered by camera motion detection or Bluetooth Low Energy (BLE) — recording video clips strictly to a local in-app Event Library.",
+    platform: "ios",
+    platformLabel: "iOS 26+",
+    category: "Utilities",
+    deviceRequirement:
+      "Sentry requires an iPhone or iPad with a built-in video camera running iOS 26 or later.",
+    privacySummary:
+      "All camera frames, motion detection, and Bluetooth triggers run strictly on-device with zero cloud uploads or tracking. Recorded clips stay inside your local in-app Event Library and Sentry never accesses Apple Photos.",
+    status: "In Development",
+    routes: {
+      detail: "/sentry/",
+      privacy: "/sentry/privacy/",
+      support: "/sentry/support/",
+    },
+    features: [
+      {
+        title: "On-Device Motion Detection",
+        description:
+          "Detects movement in real time using frame differencing with Low, Medium, and High sensitivity presets, warmup frames, and spike debouncing.",
+      },
+      {
+        title: "BLE Remote Triggers",
+        description:
+          "Trigger recordings manually using a custom Bluetooth Low Energy (BLE) button or a second iPhone or iPad running Sentry in Remote Mode.",
+      },
+      {
+        title: "Fixed & Motion-Extended Clips",
+        description:
+          "Capture video clips for a fixed duration (5–300 seconds) or extend recording automatically while motion continues, with configurable cooldown.",
+      },
+      {
+        title: "Local In-App Event Library",
+        description:
+          "Browse, filter by Motion or Bluetooth trigger, play back inline, export via the system share sheet, delete clips, and prune automatically by capacity.",
+      },
+      {
+        title: "Stealth Dim Overlay & Optional Audio",
+        description:
+          "Dim the screen while armed with double-tap wake, and toggle microphone audio recording with automatic video-only fallback when audio access is off.",
+      },
+      {
+        title: "Private by Architecture",
+        description:
+          "Processes every frame and Bluetooth signal strictly on-device with zero cloud uploads, accounts, trackers, or Apple Photos library access.",
+      },
+    ],
+    privacyHighlights: [
+      "All camera frames, motion analysis, and Bluetooth triggers remain strictly on your device.",
+      "Zero analytics SDKs, advertising identifiers, cloud servers, or third-party trackers.",
+      "Recorded video clips live exclusively in your local in-app Event Library — never Apple Photos.",
+      "No user accounts, remote telemetry, or personal data collection of any kind.",
+    ],
+    faqs: [
+      {
+        question: "Which devices support Sentry?",
+        answer:
+          "Sentry requires an iPhone or iPad with a built-in video camera running iOS 26 or later.",
+      },
+      {
+        question: "How does the Bluetooth trigger work?",
+        answer:
+          "Sentry uses Bluetooth Low Energy (BLE) so you can pair a custom BLE trigger button or run Sentry in Remote Mode on a second iPhone or iPad to arm, disarm, trigger, and stop recordings.",
+      },
+      {
+        question: "Where are recorded video clips saved?",
+        answer:
+          "Clips are saved strictly inside Sentry's local in-app Event Library within the app sandbox. Sentry never accesses Apple Photos, and you can export individual clips via the system share sheet.",
+      },
+      {
+        question: "What happens if microphone permission is denied?",
+        answer:
+          "Sentry gracefully falls back to recording video-only clips without interrupting motion detection or Bluetooth triggers.",
+      },
+    ],
+  },
 ]);
 
 export function getAppBySlug(slug) {
