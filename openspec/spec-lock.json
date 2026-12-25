@@ -31,10 +31,10 @@
     "openspec/specs/portfolio-catalog/spec.md": {
       "code": {
         "src/site/data.mjs": {
-          "sha256": "c785ce5121aaa4acdeaedf7024004838680aa9732ee0b2ad8a22a2f786bcc67c"
+          "sha256": "8d50fab5de8dd33f65d566f45f49f39358c5457571d18d9cb4bd8ab12b815667"
         },
         "src/site/icons.mjs": {
-          "sha256": "92b890265e5f4a855e54d7058e97deb1873ff316a0846ddcd0cdc15a0f558a40"
+          "sha256": "4ca1f863239a9826daf9f22f5f858bf74d46ed95cec2d0ae6ff0f3f770760ac9"
         }
       },
       "generated_by": "gemini",
@@ -43,10 +43,10 @@
         "CAT-002",
         "CAT-003"
       ],
-      "spec_sha256": "328379242bf11a6b469b00d7f669ac335783247735a4386f8db96ccf6ca0cc6d",
+      "spec_sha256": "99a0dc797f69abca30fd0016c0d7a3de11c1e52b29048e783e5149c63ee72fb6",
       "tests": {
         "tests/portfolio-catalog.test.mjs": {
-          "sha256": "f1d244abfe9c9a0ebe487cd5113b3056d5c641519ae54ea6c2cc0c6209def1eb",
+          "sha256": "9fe54e9cb7613f0e69cbf329d9156f9a5968dfad2cff10355eaf405e661784be",
           "traced_requirements": [
             "CAT-001",
             "CAT-002",
@@ -72,10 +72,10 @@
         "SITE-004",
         "SITE-005"
       ],
-      "spec_sha256": "bcfe45cff43e331ed22c6bf916e86edae7c8d5cf3fd4e5e2c4b0dec6e16b2d83",
+      "spec_sha256": "a7262f1a36e1c151ac91c61ea30a4ee854954ca9c1b0b80b6d719afcc3b94bdb",
       "tests": {
         "tests/static-site-generator.test.mjs": {
-          "sha256": "3f899ef8adc403c36893f67dc595952e36d6ca4c06790e7023e267ddb51fd120",
+          "sha256": "0884dd538a9469827112ed05ee974cfee7f41537fa5eb15fb64009f87a77c2a1",
           "traced_requirements": [
             "SITE-001",
             "SITE-002",
