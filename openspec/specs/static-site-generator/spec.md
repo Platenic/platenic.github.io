@@ -1,7 +1,7 @@
 # Capability: static-site-generator
 
 ## Purpose
-Renders all HTML pages (portfolio home, Ruler, Gauge, and Stage detail pages, App Store compliance privacy and support pages, company privacy/support pages, and 404 page) with strict HTML escaping, semantic accessibility, root-relative internal routing, and builds a deterministic static site artifact verified for link integrity.
+Renders all HTML pages (portfolio home, Ruler, Gauge, Stage, and Sentry detail pages, App Store compliance privacy and support pages, company privacy/support pages, and 404 page) with strict HTML escaping, semantic accessibility, root-relative internal routing, and builds a deterministic static site artifact verified for link integrity.
 
 ### Targets
 - `@generate` `src/site/render.mjs`
@@ -24,15 +24,15 @@ Renders all HTML pages (portfolio home, Ruler, Gauge, and Stage detail pages, Ap
 ### Requirement: [SITE-002] Portfolio Home Page
 `src/site/render.mjs` SHALL export `renderHomePage({ origin })` rendering the hero, platform filter controls (`All`, `iOS`, `macOS`), one `data-app-card` per app in `APPS` with icon, badge, summary, features, and detail/privacy/support links, plus the three Platenic principles.
 
-#### Scenario: Home page displays filterable Ruler, Gauge, and Stage cards and company principles
+#### Scenario: Home page displays filterable Ruler, Gauge, Stage, and Sentry cards and company principles
 - **WHEN** `renderHomePage({ origin: "https://platenic.github.io" })` is called
-- **THEN** the HTML contains `data-filter-platform="all"`, `data-filter-platform="ios"`, `data-filter-platform="macos"`, `data-filter-status`, three `data-app-card` elements (`data-platform="ios"` and `data-platform="macos"`), links to `/ruler/`, `/ruler/privacy/`, `/ruler/support/`, `/gauge/`, `/gauge/privacy/`, `/gauge/support/`, `/stage/`, `/stage/privacy/`, and `/stage/support/`, and headings for `"On-Device Privacy"`, `"Native Apple Platforms"`, and `"Unified Craft"`
+- **THEN** the HTML contains `data-filter-platform="all"`, `data-filter-platform="ios"`, `data-filter-platform="macos"`, `data-filter-status`, four `data-app-card` elements (`data-platform="ios"` and `data-platform="macos"`), links to `/ruler/`, `/ruler/privacy/`, `/ruler/support/`, `/gauge/`, `/gauge/privacy/`, `/gauge/support/`, `/stage/`, `/stage/privacy/`, `/stage/support/`, `/sentry/`, `/sentry/privacy/`, and `/sentry/support/`, and headings for `"On-Device Privacy"`, `"Native Apple Platforms"`, and `"Unified Craft"`
 
 ### Requirement: [SITE-003] Dedicated Application Detail Pages
 `src/site/render.mjs` SHALL export `renderAppPage(slug, { origin })` (throwing `RangeError` for unknown slug) rendering the app's icon, platform badge, tagline, summary, preview SVG (`renderAppPreviewSvg`), features, `deviceRequirement`, `privacySummary`, and links to its privacy and support pages.
 
-#### Scenario: Detail pages render complete Ruler, Gauge, and Stage showcases and reject unknown slugs
-- **WHEN** `renderAppPage` is called for `"ruler"`, `"gauge"`, and `"stage"` with `{ origin: "https://platenic.github.io" }`
+#### Scenario: Detail pages render complete Ruler, Gauge, Stage, and Sentry showcases and reject unknown slugs
+- **WHEN** `renderAppPage` is called for `"ruler"`, `"gauge"`, `"stage"`, and `"sentry"` with `{ origin: "https://platenic.github.io" }`
 - **THEN** each contains the app's icon SVG, preview SVG, exact `deviceRequirement`, exact `privacySummary`, every feature title, and links to its privacy and support routes
 - **AND** calling `renderAppPage("nonexistent")` throws a `RangeError`
 
@@ -40,15 +40,15 @@ Renders all HTML pages (portfolio home, Ruler, Gauge, and Stage detail pages, Ap
 `src/site/render.mjs` SHALL export `renderAppPrivacyPage(slug, { origin })`, `renderAppSupportPage(slug, { origin })`, `renderCompanyPrivacyPage({ origin })`, `renderCompanySupportPage({ origin })`, and `renderNotFoundPage({ origin })`. App-specific functions MUST throw `RangeError` for unknown slugs and render required App Store disclosures, FAQs, and contact controls.
 
 #### Scenario: App privacy and support pages meet App Store URL requirements
-- **WHEN** `renderAppPrivacyPage` and `renderAppSupportPage` are called for `"ruler"`, `"gauge"`, and `"stage"`
+- **WHEN** `renderAppPrivacyPage` and `renderAppSupportPage` are called for `"ruler"`, `"gauge"`, `"stage"`, and `"sentry"`
 - **THEN** each privacy page contains the exact `privacySummary`, `"zero personal data"` or `"does not collect"`, `app.platformLabel`, and `privacy@platenic.com`
 - **AND** each support page contains `app.deviceRequirement`, every FAQ question, `mailto:support@platenic.com?subject=` containing the URL-encoded app name, and `data-copy-email="support@platenic.com"`
 - **AND** calling `renderAppPrivacyPage("missing")` or `renderAppSupportPage("missing")` throws a `RangeError`
 
 #### Scenario: Company compliance and 404 pages cross-link all routes
 - **WHEN** `renderCompanyPrivacyPage()`, `renderCompanySupportPage()`, and `renderNotFoundPage()` are called
-- **THEN** company privacy links to `/ruler/privacy/`, `/gauge/privacy/`, and `/stage/privacy/`
-- **AND** company support links to `/ruler/support/`, `/gauge/support/`, and `/stage/support/` and includes `data-copy-email="support@platenic.com"`
+- **THEN** company privacy links to `/ruler/privacy/`, `/gauge/privacy/`, `/stage/privacy/`, and `/sentry/privacy/`
+- **AND** company support links to `/ruler/support/`, `/gauge/support/`, `/stage/support/`, and `/sentry/support/` and includes `data-copy-email="support@platenic.com"`
 - **AND** the 404 page includes links to `/` and `/support/`
 
 ### Requirement: [SITE-005] Deterministic Static Site Build and Link Integrity
@@ -56,9 +56,9 @@ Renders all HTML pages (portfolio home, Ruler, Gauge, and Stage detail pages, Ap
 
 #### Scenario: buildSite writes complete artifact tree with zero broken internal links
 - **WHEN** `buildSite({ outDir: tmpDir, origin: "https://platenic.github.io/" })` runs twice into fresh temporary directories
-- **THEN** both builds produce identical sorted `files` lists containing all 19 expected files (`index.html`, `404.html`, `privacy/index.html`, `support/index.html`, `ruler/index.html`, `ruler/privacy/index.html`, `ruler/support/index.html`, `gauge/index.html`, `gauge/privacy/index.html`, `gauge/support/index.html`, `stage/index.html`, `stage/privacy/index.html`, `stage/support/index.html`, `assets/styles.css`, `assets/site.js`, `assets/favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`) with identical file contents
+- **THEN** both builds produce identical sorted `files` lists containing all 22 expected files (`index.html`, `404.html`, `privacy/index.html`, `support/index.html`, `ruler/index.html`, `ruler/privacy/index.html`, `ruler/support/index.html`, `gauge/index.html`, `gauge/privacy/index.html`, `gauge/support/index.html`, `stage/index.html`, `stage/privacy/index.html`, `stage/support/index.html`, `sentry/index.html`, `sentry/privacy/index.html`, `sentry/support/index.html`, `assets/styles.css`, `assets/site.js`, `assets/favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`) with identical file contents
 - **AND** `robots.txt` contains `Sitemap: https://platenic.github.io/sitemap.xml` (no double slash)
-- **AND** `sitemap.xml` lists all 12 canonical pages (`/` plus `/privacy/`, `/support/`, and the 9 app pages) and excludes `/404.html`
+- **AND** `sitemap.xml` lists all 15 canonical pages (`/` plus `/privacy/`, `/support/`, and the 12 app pages) and excludes `/404.html`
 - **AND** every root-relative `href="/..."` and `src="/..."` across all generated `.html` files resolves to a file in `tmpDir`
 
 #### Scenario: CLI execution builds into custom --out and --origin

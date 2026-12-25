@@ -75,6 +75,9 @@ test("[SITE-002] renderHomePage emits filterable app cards and company principle
     'href="/stage/"',
     'href="/stage/privacy/"',
     'href="/stage/support/"',
+    'href="/sentry/"',
+    'href="/sentry/privacy/"',
+    'href="/sentry/support/"',
     "On-Device Privacy",
     "Native Apple Platforms",
     "Unified Craft",
@@ -82,11 +85,11 @@ test("[SITE-002] renderHomePage emits filterable app cards and company principle
     assert.ok(html.includes(snippet), `Home page missing snippet: ${snippet}`);
   }
   const cardMatches = html.match(/data-app-card/g) ?? [];
-  assert.equal(cardMatches.length, 3);
+  assert.equal(cardMatches.length, 4);
 });
 
-test("[SITE-003] renderAppPage renders complete Ruler, Gauge, and Stage detail pages", () => {
-  for (const slug of ["ruler", "gauge", "stage"]) {
+test("[SITE-003] renderAppPage renders complete Ruler, Gauge, Stage, and Sentry detail pages", () => {
+  for (const slug of ["ruler", "gauge", "stage", "sentry"]) {
     const app = getAppBySlug(slug);
     const html = renderAppPage(slug, { origin: "https://platenic.github.io" });
     assert.ok(html.includes(app.deviceRequirement));
@@ -103,7 +106,7 @@ test("[SITE-003] renderAppPage renders complete Ruler, Gauge, and Stage detail p
 });
 
 test("[SITE-004] Compliance privacy, support, company, and 404 pages satisfy App Store rules", () => {
-  for (const slug of ["ruler", "gauge", "stage"]) {
+  for (const slug of ["ruler", "gauge", "stage", "sentry"]) {
     const app = getAppBySlug(slug);
     const privacy = renderAppPrivacyPage(slug, { origin: "https://platenic.github.io" });
     assert.ok(privacy.includes(app.privacySummary));
@@ -127,11 +130,13 @@ test("[SITE-004] Compliance privacy, support, company, and 404 pages satisfy App
   assert.ok(companyPrivacy.includes('href="/ruler/privacy/"'));
   assert.ok(companyPrivacy.includes('href="/gauge/privacy/"'));
   assert.ok(companyPrivacy.includes('href="/stage/privacy/"'));
+  assert.ok(companyPrivacy.includes('href="/sentry/privacy/"'));
 
   const companySupport = renderCompanySupportPage();
   assert.ok(companySupport.includes('href="/ruler/support/"'));
   assert.ok(companySupport.includes('href="/gauge/support/"'));
   assert.ok(companySupport.includes('href="/stage/support/"'));
+  assert.ok(companySupport.includes('href="/sentry/support/"'));
   assert.ok(companySupport.includes('data-copy-email="support@platenic.com"'));
 
   const notFound = renderNotFoundPage();
@@ -163,6 +168,9 @@ test("[SITE-005] buildSite is deterministic, link-verified, and supports CLI fla
       "ruler/index.html",
       "ruler/privacy/index.html",
       "ruler/support/index.html",
+      "sentry/index.html",
+      "sentry/privacy/index.html",
+      "sentry/support/index.html",
       "sitemap.xml",
       "stage/index.html",
       "stage/privacy/index.html",

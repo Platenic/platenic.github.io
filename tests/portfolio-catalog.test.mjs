@@ -33,7 +33,7 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   assert.equal(Object.isFrozen(APPS), true);
   assert.deepEqual(
     APPS.map((a) => a.slug),
-    ["ruler", "gauge", "stage"]
+    ["ruler", "gauge", "stage", "sentry"]
   );
 
   const ruler = getAppBySlug("  RULER ");
@@ -91,6 +91,25 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
     support: "/stage/support/",
   });
 
+  const sentry = getAppBySlug("sentry");
+  assert.ok(sentry);
+  assert.equal(sentry.platform, "ios");
+  assert.equal(sentry.platformLabel, "iOS 26+");
+  assert.equal(sentry.category, "Utilities");
+  assert.equal(
+    sentry.deviceRequirement,
+    "Sentry requires an iPhone or iPad with a built-in video camera running iOS 26 or later."
+  );
+  assert.equal(
+    sentry.privacySummary,
+    "All camera frames, motion detection, and Bluetooth triggers run strictly on-device with zero cloud uploads or tracking. Recorded clips stay inside your local in-app Event Library and Sentry never accesses Apple Photos."
+  );
+  assert.deepEqual(sentry.routes, {
+    detail: "/sentry/",
+    privacy: "/sentry/privacy/",
+    support: "/sentry/support/",
+  });
+
   for (const app of APPS) {
     for (const key of ["slug", "name", "tagline", "summary", "platform", "platformLabel", "category", "deviceRequirement", "privacySummary", "status"]) {
       assert.equal(typeof app[key], "string", `Expected string ${key} on ${app.slug}`);
@@ -118,10 +137,10 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   assert.equal(getAppBySlug(null), null);
   assert.equal(getAppBySlug(""), null);
 
-  assert.equal(filterAppsByPlatform("all").length, 3);
+  assert.equal(filterAppsByPlatform("all").length, 4);
   assert.deepEqual(
     filterAppsByPlatform("  iOS ").map((a) => a.slug),
-    ["ruler"]
+    ["ruler", "sentry"]
   );
   assert.deepEqual(
     filterAppsByPlatform("MACOS").map((a) => a.slug),
@@ -162,6 +181,13 @@ test("[CAT-002] Ruler copy avoids internal jargon and Gauge covers core diagnost
     assert.equal(stageText.includes(term), true, `Missing Stage term: ${term}`);
   }
   assert.match(stageText, /virtual audio is not included/i);
+
+  const sentryText = JSON.stringify(getAppBySlug("sentry"));
+  for (const term of ["motion detection", "Bluetooth Low Energy", "BLE", "Remote Mode", "Event Library", "Apple Photos"]) {
+    assert.equal(sentryText.includes(term), true, `Missing Sentry term: ${term}`);
+  }
+  assert.match(sentryText, /motion-extended/i);
+  assert.match(sentryText, /fixed/i);
 });
 
 test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and reject unknown slugs", () => {
@@ -170,11 +196,13 @@ test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and re
   const rulerIcon = renderAppIconSvg("ruler").trim();
   const gaugeIcon = renderAppIconSvg("gauge").trim();
   const stageIcon = renderAppIconSvg("stage").trim();
+  const sentryIcon = renderAppIconSvg("sentry").trim();
   const rulerPreview = renderAppPreviewSvg("ruler").trim();
   const gaugePreview = renderAppPreviewSvg("gauge").trim();
   const stagePreview = renderAppPreviewSvg("stage").trim();
+  const sentryPreview = renderAppPreviewSvg("sentry").trim();
 
-  for (const svg of [brand, favicon, rulerIcon, gaugeIcon, stageIcon, rulerPreview, gaugePreview, stagePreview]) {
+  for (const svg of [brand, favicon, rulerIcon, gaugeIcon, stageIcon, sentryIcon, rulerPreview, gaugePreview, stagePreview, sentryPreview]) {
     assert.ok(svg.startsWith("<svg"), "SVG must start with <svg");
     assert.ok(svg.endsWith("</svg>"), "SVG must end with </svg>");
     assert.match(svg, /viewBox="/);
@@ -185,10 +213,16 @@ test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and re
 
   assert.notEqual(rulerIcon, gaugeIcon);
   assert.notEqual(rulerIcon, stageIcon);
+  assert.notEqual(rulerIcon, sentryIcon);
   assert.notEqual(gaugeIcon, stageIcon);
+  assert.notEqual(gaugeIcon, sentryIcon);
+  assert.notEqual(stageIcon, sentryIcon);
   assert.notEqual(rulerPreview, gaugePreview);
   assert.notEqual(rulerPreview, stagePreview);
+  assert.notEqual(rulerPreview, sentryPreview);
   assert.notEqual(gaugePreview, stagePreview);
+  assert.notEqual(gaugePreview, sentryPreview);
+  assert.notEqual(stagePreview, sentryPreview);
   assert.match(gaugeIcon, /speedometer/i);
   assert.match(gaugeIcon, /240/);
   assert.equal((gaugeIcon.match(/<path /g) ?? []).length, 4);
@@ -201,6 +235,10 @@ test("[CAT-003] Bespoke SVG graphics are valid, self-contained, distinct, and re
   assert.match(stageIcon, /viewfinder/i);
   for (const token of ["Eyes", "Hair", "Ears", "Body", "Freeze Frame", "Privacy Cover"]) {
     assert.ok(stagePreview.includes(token), `Stage preview missing: ${token}`);
+  }
+  assert.match(sentryIcon, /camera aperture shield/i);
+  for (const token of ["Armed", "Motion", "Bluetooth", "Event Library"]) {
+    assert.ok(sentryPreview.includes(token), `Sentry preview missing: ${token}`);
   }
 
   assert.throws(() => renderAppIconSvg("missing"), RangeError);
