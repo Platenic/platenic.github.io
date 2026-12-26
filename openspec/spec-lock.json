@@ -33,7 +33,7 @@
     "openspec/specs/portfolio-catalog/spec.md": {
       "code": {
         "src/site/data.mjs": {
-          "sha256": "a9a87b5415bb4b449aee7f6ec873724fe23a4d928cd7e2c46eb195a20f13d599"
+          "sha256": "4f5b1027de934021e8b781e4232e37179eac8c5648564fa82ecd909e731dbf7a"
         },
         "src/site/icons.mjs": {
           "sha256": "474a0c591020d58d1f4e7730f6fe1c3422f0c07e5c05a814ff7c1b087d475f74"
@@ -45,10 +45,10 @@
         "CAT-002",
         "CAT-003"
       ],
-      "spec_sha256": "a72d94791f17650f6d63589093835dca8babe37abf29188b92151c8e2d6bd63e",
+      "spec_sha256": "36626314acd225652c7f5b82b973507f1f5d397da8315ae3b4a2bff67d475ca6",
       "tests": {
         "tests/portfolio-catalog.test.mjs": {
-          "sha256": "ce3726f0c28d1a0dd475469294109216f37bd969678047ffeea8b5309ed7d683",
+          "sha256": "be7e6cf046cd5e54ec808185d76793d3f1fb7f2751ad1de2773457335fa55a07",
           "traced_requirements": [
             "CAT-001",
             "CAT-002",

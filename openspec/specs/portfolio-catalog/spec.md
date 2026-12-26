@@ -36,20 +36,20 @@ Provides the App Store portfolio catalog for Platenic's Apple applications (**Pl
 
 #### Scenario: Ruler user-facing copy contains zero internal jargon
 - **WHEN** all string fields in `getAppBySlug("ruler")` are serialized to text
-- **THEN** the copy covers 3D cuboid measurement, two-sided draggable rulers with standoff handles, metric and imperial units with uncertainty readouts, axis focus, and tap-to-copy summary
+- **THEN** the copy covers 3D cuboid measurement, Standard AR Mode with LiDAR recommendation, two-sided draggable rulers with standoff handles, metric and imperial units with uncertainty readouts, axis focus, and tap-to-copy summary
 - **AND** it contains none of `"SAM 2.1"`, `"Core ML"`, `"bundle-coreml-model"`, `"Raycast"`, `"2D only"`, or `"Box Detection"`
 
 #### Scenario: Gauge user-facing copy covers core menu bar diagnostics
 - **WHEN** all string fields in `getAppBySlug("gauge")` are serialized to text
-- **THEN** the copy covers the menu bar speedometer dial across all 5 tiers (`Offline`, `Poor`, `Fair`, `Good`, `Excellent`), weighted `0–100` DNS (UDP 53) and HTTPS `HEAD` quality scoring, per-endpoint latency popover, and `Pause`/`Resume` and `Refresh` controls
+- **THEN** the copy covers the menu bar speedometer dial across all 5 tiers (`Offline`, `Poor`, `Fair`, `Good`, `Excellent`), weighted `0–100` DNS (UDP 53) and HTTPS `HEAD` quality scoring with `UDP/53 blocked` handling, sparkline, `Poll Interval` (`10s`/`30s`/`60s`), `Launch at Login`, per-endpoint latency popover, and `Pause`/`Resume` and `Refresh` controls
 
 #### Scenario: Stage user-facing copy covers virtual camera and per-part overlays
 - **WHEN** all string fields in `getAppBySlug("stage")` are serialized to text
-- **THEN** the copy covers `Platenic Stage Camera`, independent `Eyes`, `Hair`, `Ears`, and `Body` overlays, `Freeze Frame`, `Privacy Cover`, automatic extension status with `"Open Extension Settings"`, and notes virtual audio is not included in v1
+- **THEN** the copy covers `Platenic Stage Camera`, independent `Eyes`, `Hair`, `Ears`, and `Body` overlays, `Freeze Frame`, `Privacy Cover` (stopping the hardware camera indicator LED), automatic extension status with `"Open Extension Settings"`, and notes virtual audio is not included in v1
 
 #### Scenario: Guard user-facing copy covers motion detection, BLE triggers, and local Event Library
 - **WHEN** all string fields in `getAppBySlug("guard")` are serialized to text
-- **THEN** the copy covers on-device motion detection, Bluetooth Low Energy (`BLE`) triggers (custom BLE button or second iPhone/iPad in `Remote Mode`), fixed and motion-extended video clips, `"Low-Power Dim"`, encrypted BLE pairing, and the local in-app `Event Library` excluded from iCloud Backup that never accesses Apple Photos
+- **THEN** the copy covers on-device motion detection, Bluetooth Low Energy (`BLE`) triggers (custom BLE button or second iPhone/iPad in `Remote Mode`), fixed and motion-extended video clips, `"Low-Power Dim"`, encrypted BLE pairing, configurable storage budget (`2 GB` default) with `250 MB` low-space guard, and the local in-app `Event Library` excluded from iCloud Backup that never accesses Apple Photos
 
 #### Scenario: Each application defines a complete frozen user manual catalog
 - **WHEN** `app.manual` is inspected for `ruler`, `gauge`, `stage`, and `guard`
