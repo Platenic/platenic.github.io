@@ -15,6 +15,7 @@ import {
   renderCompanySupportPage,
   renderHomePage,
   renderNotFoundPage,
+  renderTermsPage,
 } from "./render.mjs";
 import { renderStylesheet } from "./styles.mjs";
 
@@ -68,13 +69,14 @@ export async function buildSite({ outDir = "dist", origin = SITE_CONFIG.defaultO
     ["404.html", renderNotFoundPage({ origin: cleanOrigin })],
     ["privacy/index.html", renderCompanyPrivacyPage({ origin: cleanOrigin })],
     ["support/index.html", renderCompanySupportPage({ origin: cleanOrigin })],
+    ["terms/index.html", renderTermsPage({ origin: cleanOrigin })],
     ["assets/styles.css", renderStylesheet()],
     ["assets/site.js", renderClientScript()],
     ["assets/favicon.svg", `${renderFaviconSvg()}\n`],
     [".nojekyll", ""],
   ]);
 
-  const canonicalRoutes = ["/", "/privacy/", "/support/"];
+  const canonicalRoutes = ["/", "/privacy/", "/support/", "/terms/"];
 
   for (const app of APPS) {
     fileMap.set(`${app.slug}/index.html`, renderAppPage(app.slug, { origin: cleanOrigin }));

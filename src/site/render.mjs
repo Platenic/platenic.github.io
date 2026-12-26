@@ -95,6 +95,7 @@ export function renderLayout({
       <div>&copy; ${new Date().getUTCFullYear()} ${escapeHtml(SITE_CONFIG.brandName)}. Built for Apple platforms with on-device privacy.</div>
       <div class="footer-links">
         <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
         <a href="/support/">Support</a>
         <a href="mailto:${escapeHtml(SITE_CONFIG.supportEmail)}">${escapeHtml(SITE_CONFIG.supportEmail)}</a>
         <a href="mailto:${escapeHtml(SITE_CONFIG.privacyEmail)}">${escapeHtml(SITE_CONFIG.privacyEmail)}</a>
@@ -145,7 +146,7 @@ export function renderHomePage({ origin = SITE_CONFIG.defaultOrigin } = {}) {
       <div class="container">
         <span class="eyebrow">Independent Apple App Studio</span>
         <h1>Precision Apple apps built for clarity and privacy.</h1>
-        <p class="hero-lead">${escapeHtml(SITE_CONFIG.description)} Discover our native iOS and macOS utilities designed with zero tracking and thoughtful craft.</p>
+        <p class="hero-lead">${escapeHtml(SITE_CONFIG.description)} Calm, dependable tools crafted for iPhone, iPad, and Mac.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#applications">View Applications</a>
           <a class="btn btn-secondary" href="/privacy/">Privacy Commitment</a>
@@ -304,6 +305,35 @@ export function renderAppPrivacyPage(slug, { origin = SITE_CONFIG.defaultOrigin 
     .join("");
   const mailtoHref = `mailto:${SITE_CONFIG.privacyEmail}?subject=${encodeURIComponent(`${app.name} Privacy Question`)}`;
 
+  let appSpecificHtml = "";
+  if (app.slug === "gauge") {
+    appSpecificHtml = `
+        <section class="glass-card prose-card">
+          <h2>Outbound Diagnostic Probes &amp; Third-Party Providers</h2>
+          <p>To measure live connection quality, Platenic Gauge sends periodic UDP DNS root queries and HTTPS HEAD requests (with cookies disabled) to the following 6 public providers and 8 endpoints. Like any standard internet request, these providers receive your public IP address under their own privacy policies:</p>
+          <ul class="prose-list">
+            <li><strong>Cloudflare:</strong> <code>1.1.1.1:53</code> (DNS), <code>https://cp.cloudflare.com/generate_204</code> (HTTPS)</li>
+            <li><strong>Google:</strong> <code>8.8.8.8:53</code> (DNS), <code>https://connectivitycheck.gstatic.com/generate_204</code> (HTTPS)</li>
+            <li><strong>Quad9:</strong> <code>9.9.9.9:53</code> (DNS)</li>
+            <li><strong>Cisco OpenDNS:</strong> <code>208.67.222.222:53</code> (DNS)</li>
+            <li><strong>Apple:</strong> <code>https://captive.apple.com/hotspot-detect.html</code> (HTTPS)</li>
+            <li><strong>Amazon AWS:</strong> <code>https://aws.amazon.com/favicon.ico</code> (HTTPS)</li>
+          </ul>
+        </section>`;
+  } else if (app.slug === "guard") {
+    appSpecificHtml = `
+        <section class="glass-card prose-card">
+          <h2>Local Storage, iCloud Backup &amp; Bluetooth Security</h2>
+          <p>Recorded video clips remain strictly inside Platenic Guard&rsquo;s sandboxed local Event Library and are marked excluded from iCloud Backup (<code>isExcludedFromBackup = true</code>). Clips are removed if you uninstall the app unless exported via the system share sheet. Remote Bluetooth commands require encrypted OS-level pairing and bonding.</p>
+        </section>`;
+  } else if (app.slug === "ruler") {
+    appSpecificHtml = `
+        <section class="glass-card prose-card">
+          <h2>Third-Party Open-Source Notices</h2>
+          <p>Platenic Ruler includes third-party open-source notices accessible directly in-app under About &rarr; Third-Party Licenses.</p>
+        </section>`;
+  }
+
   const bodyHtml = `
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -317,16 +347,25 @@ export function renderAppPrivacyPage(slug, { origin = SITE_CONFIG.defaultOrigin 
         <span class="badge badge-accent">${escapeHtml(app.platformLabel)}</span>
         <h1>${escapeHtml(app.name)} Privacy Policy</h1>
         <p class="hero-lead">${escapeHtml(app.privacySummary)}</p>
+        <p class="section-subtitle">Effective Date: ${escapeHtml(SITE_CONFIG.effectiveDate)}</p>
       </header>
       <div class="prose-stack">
         <section class="glass-card prose-card">
           <h2>Data Collection Commitment</h2>
-          <p>${escapeHtml(app.name)} collects zero personal data. Platenic does not operate user accounts, third-party analytics, advertising networks, or remote telemetry pipelines for ${escapeHtml(app.name)}.</p>
+          <p>${escapeHtml(app.name)} collects zero personal data. ${escapeHtml(SITE_CONFIG.legalEntity)} does not operate user accounts, third-party analytics, advertising networks, or remote telemetry pipelines for ${escapeHtml(app.name)}.</p>
           <ul class="prose-list">${highlights}</ul>
         </section>
+        ${appSpecificHtml}
         <section class="glass-card prose-card">
-          <h2>Platform Scope</h2>
-          <p>This privacy policy applies to ${escapeHtml(app.name)} on ${escapeHtml(app.platformLabel)}. ${escapeHtml(app.deviceRequirement)}</p>
+          <h2>Data Controller, Platform &amp; Hosting Disclosures</h2>
+          <ul class="prose-list">
+            <li><strong>Data Controller:</strong> ${escapeHtml(SITE_CONFIG.legalEntity)}, [TODO: Registered Postal Address].</li>
+            <li><strong>Platform Scope:</strong> Applies to ${escapeHtml(app.name)} on ${escapeHtml(app.platformLabel)}. ${escapeHtml(app.deviceRequirement)}</li>
+            <li><strong>Website Hosting:</strong> This website is hosted on GitHub Pages, which may process standard server access logs (such as IP address and request timestamp) to deliver pages securely.</li>
+            <li><strong>Apple Services:</strong> App Store billing, TestFlight distribution, and opt-in OS crash diagnostics are governed by Apple&rsquo;s privacy policies.</li>
+            <li><strong>Children&rsquo;s Privacy (COPPA):</strong> ${escapeHtml(app.name)} is not directed to children under 13 and collects no personal information from anyone.</li>
+            <li><strong>Policy Updates:</strong> Changes will be posted here with an updated Effective Date.</li>
+          </ul>
         </section>
         <section class="glass-card prose-card">
           <h2>Contact Regarding Privacy</h2>
@@ -392,8 +431,9 @@ export function renderAppSupportPage(slug, { origin = SITE_CONFIG.defaultOrigin 
           </div>
         </section>
         <section class="glass-card prose-card">
-          <h2>Contact Support</h2>
-          <p>Need direct help with ${escapeHtml(app.name)}? Reach out to <a href="${escapeHtml(mailtoHref)}">${escapeHtml(SITE_CONFIG.supportEmail)}</a> and include your device model and OS version.</p>
+          <h2>Contact Support &amp; Refunds</h2>
+          <p>Need direct help with ${escapeHtml(app.name)}? Reach out to <a href="${escapeHtml(mailtoHref)}">${escapeHtml(SITE_CONFIG.supportEmail)}</a> and include your device model and OS version. We aim to respond within 2 business days.</p>
+          <p>For App Store purchases or billing refunds, please use Apple&rsquo;s <a href="${escapeHtml(SITE_CONFIG.appleRefundUrl)}">Report a Problem</a> portal. To report a security issue privately, email <a href="mailto:${escapeHtml(SITE_CONFIG.privacyEmail)}">${escapeHtml(SITE_CONFIG.privacyEmail)}</a>.</p>
           <div class="contact-actions">
             <a class="btn btn-primary" href="${escapeHtml(mailtoHref)}">Email ${escapeHtml(app.name)} Support</a>
             <button type="button" class="btn btn-secondary" data-copy-email="${escapeHtml(SITE_CONFIG.supportEmail)}">Copy Email</button>
@@ -578,11 +618,18 @@ export function renderCompanyPrivacyPage({ origin = SITE_CONFIG.defaultOrigin } 
         <span class="badge badge-success">Zero Tracking</span>
         <h1>Platenic Privacy Policy</h1>
         <p class="hero-lead">Platenic applications are designed from the ground up to process data on your device and never collect personal information.</p>
+        <p class="section-subtitle">Effective Date: ${escapeHtml(SITE_CONFIG.effectiveDate)}</p>
       </header>
       <div class="prose-stack">
         <section class="glass-card prose-card">
-          <h2>Website Privacy</h2>
-          <p>This website is served as static files with no cookies, no tracking scripts, and no third-party advertising or analytics. Your light/dark theme preference is stored only in your browser&rsquo;s local storage.</p>
+          <h2>Website, Hosting &amp; Legal Disclosures</h2>
+          <p>This website is served as static files via GitHub Pages with no cookies, no tracking scripts, and no third-party advertising or analytics. Your light/dark theme preference is stored only in your browser&rsquo;s local storage. GitHub Pages may process standard server access logs to serve pages reliably.</p>
+          <ul class="prose-list">
+            <li><strong>Data Controller:</strong> ${escapeHtml(SITE_CONFIG.legalEntity)}, [TODO: Registered Postal Address].</li>
+            <li><strong>Apple Services:</strong> App Store billing, TestFlight beta builds, and opt-in OS crash diagnostics are handled by Apple under Apple&rsquo;s privacy policies.</li>
+            <li><strong>Children&rsquo;s Privacy (COPPA):</strong> Platenic apps and this website are not directed to children under 13 and collect no personal information.</li>
+            <li><strong>Policy Updates:</strong> Updates will be published here with a revised Effective Date.</li>
+          </ul>
         </section>
         <section class="info-grid">
           ${appLinks}
@@ -635,8 +682,9 @@ export function renderCompanySupportPage({ origin = SITE_CONFIG.defaultOrigin } 
           ${appCards}
         </section>
         <section class="glass-card prose-card">
-          <h2>Direct Contact</h2>
-          <p>For general inquiries, bug reports, or feedback, email us at <a href="${escapeHtml(mailtoHref)}">${escapeHtml(SITE_CONFIG.supportEmail)}</a>.</p>
+          <h2>Direct Contact &amp; Refunds</h2>
+          <p>For general inquiries, bug reports, or feedback, email us at <a href="${escapeHtml(mailtoHref)}">${escapeHtml(SITE_CONFIG.supportEmail)}</a> (typical response within 2 business days).</p>
+          <p>For App Store billing or refund requests, use Apple&rsquo;s <a href="${escapeHtml(SITE_CONFIG.appleRefundUrl)}">Report a Problem</a> portal. For security or privacy reports, email <a href="mailto:${escapeHtml(SITE_CONFIG.privacyEmail)}">${escapeHtml(SITE_CONFIG.privacyEmail)}</a>.</p>
           <div class="contact-actions">
             <a class="btn btn-primary" href="${escapeHtml(mailtoHref)}">Email Support</a>
             <button type="button" class="btn btn-secondary" data-copy-email="${escapeHtml(SITE_CONFIG.supportEmail)}">Copy Email</button>
@@ -654,6 +702,53 @@ export function renderCompanySupportPage({ origin = SITE_CONFIG.defaultOrigin } 
     origin,
     bodyHtml,
     currentNav: "support",
+  });
+}
+
+export function renderTermsPage({ origin = SITE_CONFIG.defaultOrigin } = {}) {
+  const bodyHtml = `
+    <div class="container">
+      <header class="page-header">
+        <span class="badge badge-accent">Legal</span>
+        <h1>Terms of Use &amp; Disclaimers</h1>
+        <p class="hero-lead">Supplemental terms, app-specific disclaimers, and legal notice for Platenic applications.</p>
+        <p class="section-subtitle">Effective Date: ${escapeHtml(SITE_CONFIG.effectiveDate)}</p>
+      </header>
+      <div class="prose-stack">
+        <section class="glass-card prose-card">
+          <h2>App Store License Agreement (EULA)</h2>
+          <p>Downloads and purchases of Platenic applications through the Apple App Store are governed by <a href="${escapeHtml(SITE_CONFIG.appleEulaUrl)}">Apple&rsquo;s Standard Licensed Application End User License Agreement (EULA)</a>, supplemented by the terms and disclaimers on this page.</p>
+        </section>
+        <section class="glass-card prose-card">
+          <h2>Per-App Disclaimers</h2>
+          <ul class="prose-list">
+            <li><strong>Platenic Ruler:</strong> Measurements are estimates for reference and informational use only. Do not rely on Platenic Ruler for medical, clinical, architectural, structural engineering, legal, or safety-critical purposes. Open-source third-party notices are available in-app under About &rarr; Third-Party Licenses.</li>
+            <li><strong>Platenic Guard:</strong> You are solely responsible for complying with all applicable laws regarding video/audio recording, signage, surveillance, and two-party consent. Platenic Guard is not a certified alarm, security monitoring, or life-safety system. Recorded clips are excluded from iCloud Backup and are lost upon app uninstall unless exported.</li>
+            <li><strong>Platenic Stage:</strong> Once composited video is sent to third-party apps (such as Zoom, FaceTime, Teams, Meet, Discord, or OBS), those apps&rsquo; own privacy policies govern transmission and recording. Compatibility across future external app updates is not guaranteed.</li>
+            <li><strong>Platenic Gauge:</strong> Connection quality scores and latency readings are point-in-time estimates against public endpoints and do not constitute an ISP SLA measurement or availability guarantee.</li>
+          </ul>
+        </section>
+        <section class="glass-card prose-card">
+          <h2>Legal Notice &amp; EU DSA Trader Information</h2>
+          <ul class="prose-list">
+            <li><strong>Legal Entity:</strong> ${escapeHtml(SITE_CONFIG.legalEntity)}</li>
+            <li><strong>Registered Postal Address:</strong> [TODO: Registered Postal Address]</li>
+            <li><strong>Business Telephone:</strong> [TODO: Business Telephone Number]</li>
+            <li><strong>Support Email:</strong> <a href="mailto:${escapeHtml(SITE_CONFIG.supportEmail)}">${escapeHtml(SITE_CONFIG.supportEmail)}</a></li>
+            <li><strong>Privacy Email:</strong> <a href="mailto:${escapeHtml(SITE_CONFIG.privacyEmail)}">${escapeHtml(SITE_CONFIG.privacyEmail)}</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  `;
+
+  return renderLayout({
+    title: `Terms of Use & Disclaimers — ${SITE_CONFIG.brandName}`,
+    description: "Apple Standard EULA supplement, per-app disclaimers, and legal notice for Platenic applications.",
+    canonicalPath: "/terms/",
+    origin,
+    bodyHtml,
+    currentNav: "",
   });
 }
 
