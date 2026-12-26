@@ -1,0 +1,84 @@
+{
+  "appearance": "dark",
+  "assets": [
+    {
+      "alt": "Sentry iOS Camera mode armed in dark mode with motion level bar and controls",
+      "caption": "Armed Camera mode with live 8-step motion meter and sensitivity control.",
+      "files": {
+        "webp": "/assets/manual/sentry/camera-armed.webp"
+      },
+      "height": 852,
+      "id": "camera-armed",
+      "kind": "screenshot",
+      "sectionId": "camera",
+      "width": 393
+    },
+    {
+      "alt": "Sentry iOS Camera mode actively recording a clip in dark mode",
+      "caption": "Active motion-triggered recording saving straight to the local Event Library.",
+      "files": {
+        "webp": "/assets/manual/sentry/camera-recording.webp"
+      },
+      "height": 852,
+      "id": "camera-recording",
+      "kind": "screenshot",
+      "sectionId": "camera",
+      "width": 393
+    },
+    {
+      "alt": "Sentry iOS Remote mode in dark mode for Bluetooth camera control",
+      "caption": "Remote mode discovers nearby Sentry cameras over Bluetooth LE.",
+      "files": {
+        "webp": "/assets/manual/sentry/remote-mode.webp"
+      },
+      "height": 852,
+      "id": "remote-mode",
+      "kind": "screenshot",
+      "sectionId": "remote",
+      "width": 393
+    },
+    {
+      "alt": "Sentry iOS Settings screen showing trigger, recording, and battery conservation options",
+      "caption": "Trigger, Recording Duration, and Battery & Power settings overview.",
+      "files": {
+        "webp": "/assets/manual/sentry/settings-battery.webp"
+      },
+      "height": 852,
+      "id": "settings-battery",
+      "kind": "screenshot",
+      "sectionId": "settings",
+      "width": 393
+    },
+    {
+      "alt": "Sentry iOS local Event Library displaying recorded Motion and Bluetooth clips",
+      "caption": "Local in-app Event Library with Motion and Bluetooth filters \u2014 never touches Apple Photos.",
+      "files": {
+        "webp": "/assets/manual/sentry/event-library.webp"
+      },
+      "height": 852,
+      "id": "event-library",
+      "kind": "screenshot",
+      "sectionId": "library",
+      "width": 393
+    },
+    {
+      "alt": "Animated loop of Sentry motion meter triggering a recording and saving a local clip",
+      "caption": "Motion rising across the trigger threshold, recording, and saving locally.",
+      "files": {
+        "mp4": "/assets/manual/sentry/arm-and-motion-trigger.mp4",
+        "poster": "/assets/manual/sentry/arm-and-motion-trigger-poster.webp",
+        "webm": "/assets/manual/sentry/arm-and-motion-trigger.webm"
+      },
+      "fps": 20,
+      "frameCount": 80,
+      "height": 852,
+      "id": "arm-and-motion-trigger",
+      "kind": "animation",
+      "sectionId": "camera",
+      "width": 393
+    }
+  ],
+  "schemaVersion": 1,
+  "slug": "sentry",
+  "uiFingerprint": "e11134e09208e3991afc6b00bffac879f9d2635f60a0c45673091b15474290a5"
+}

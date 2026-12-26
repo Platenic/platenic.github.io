@@ -129,6 +129,7 @@ function renderAppCard(app) {
   <div class="app-card-footer">
     <a class="btn btn-primary" href="${escapeHtml(app.routes.detail)}">Explore ${escapeHtml(app.name)}</a>
     <div class="inline-links">
+      <a href="${escapeHtml(app.routes.manual)}">Manual</a>
       <a href="${escapeHtml(app.routes.privacy)}">Privacy</a>
       <a href="${escapeHtml(app.routes.support)}">Support</a>
     </div>
@@ -244,7 +245,8 @@ export function renderAppPage(slug, { origin = SITE_CONFIG.defaultOrigin } = {})
           </div>
           <p class="hero-lead">${escapeHtml(app.summary)}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${escapeHtml(app.routes.support)}">Support &amp; FAQ</a>
+            <a class="btn btn-primary" href="${escapeHtml(app.routes.manual)}">User Manual</a>
+            <a class="btn btn-secondary" href="${escapeHtml(app.routes.support)}">Support &amp; FAQ</a>
             <a class="btn btn-secondary" href="${escapeHtml(app.routes.privacy)}">Privacy Policy</a>
           </div>
         </div>
@@ -379,6 +381,9 @@ export function renderAppSupportPage(slug, { origin = SITE_CONFIG.defaultOrigin 
         <section class="glass-card prose-card">
           <h2>System Requirements</h2>
           <p>${escapeHtml(app.deviceRequirement)}</p>
+          <div class="inline-links">
+            <a href="${escapeHtml(app.routes.manual)}">Open ${escapeHtml(app.name)} User Manual &rarr;</a>
+          </div>
         </section>
         <section>
           <h2>Frequently Asked Questions</h2>
@@ -406,6 +411,151 @@ export function renderAppSupportPage(slug, { origin = SITE_CONFIG.defaultOrigin 
     origin,
     bodyHtml,
     currentNav: "support",
+  });
+}
+
+function renderManualMedia(media) {
+  if (media.kind === "animation") {
+    return `<figure class="manual-figure">
+      <div class="manual-media-frame">
+        <video class="manual-video" data-manual-video autoplay loop muted playsinline controls preload="metadata" poster="${escapeHtml(media.files.poster)}" aria-label="${escapeHtml(media.alt)}">
+          <source src="${escapeHtml(media.files.webm)}" type="video/webm">
+          <source src="${escapeHtml(media.files.mp4)}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>${escapeHtml(media.caption)}</figcaption>
+    </figure>`;
+  }
+
+  return `<figure class="manual-figure">
+    <div class="manual-media-frame">
+      <img src="${escapeHtml(media.files.webp)}" alt="${escapeHtml(media.alt)}" loading="lazy" decoding="async">
+    </div>
+    <figcaption>${escapeHtml(media.caption)}</figcaption>
+  </figure>`;
+}
+
+export function renderAppManualPage(slug, { origin = SITE_CONFIG.defaultOrigin } = {}) {
+  const app = requireApp(slug);
+  const { manual } = app;
+
+  const tocLinks = manual.sections
+    .map((section) => `<li><a href="#${escapeHtml(section.id)}">${escapeHtml(section.title)}</a></li>`)
+    .join("");
+
+  const sectionBlocks = manual.sections
+    .map((section) => {
+      const stepsHtml = section.steps
+        .map((step) => `<li>${escapeHtml(step)}</li>`)
+        .join("");
+      const mediaHtml = section.media.map(renderManualMedia).join("\n");
+      return `<section id="${escapeHtml(section.id)}" class="glass-card manual-section" aria-labelledby="${escapeHtml(section.id)}-heading">
+        <h2 id="${escapeHtml(section.id)}-heading">${escapeHtml(section.title)}</h2>
+        <p class="manual-summary">${escapeHtml(section.summary)}</p>
+        <ol class="manual-steps">${stepsHtml}</ol>
+        <div class="manual-media-grid${section.media.length === 1 ? " manual-media-single" : ""}">
+          ${mediaHtml}
+        </div>
+      </section>`;
+    })
+    .join("\n");
+
+  const settingsRows = manual.settings
+    .map(
+      (setting) => `<tr>
+        <th scope="row">${escapeHtml(setting.name)}</th>
+        <td>${escapeHtml(setting.options)}</td>
+        <td class="tabular-nums">${escapeHtml(setting.defaultValue)}</td>
+        <td>${escapeHtml(setting.description)}</td>
+      </tr>`
+    )
+    .join("\n");
+
+  const tipsHtml = manual.tips
+    .map((tip) => `<li>${escapeHtml(tip)}</li>`)
+    .join("");
+
+  const bodyHtml = `
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Apps</a>
+        <span aria-hidden="true">/</span>
+        <a href="${escapeHtml(app.routes.detail)}">${escapeHtml(app.name)}</a>
+        <span aria-hidden="true">/</span>
+        <span>User Manual</span>
+      </nav>
+      <header class="page-header manual-header">
+        <div class="detail-hero-head">
+          <div class="app-icon-frame">${renderAppIconSvg(app.slug)}</div>
+          <div>
+            <div class="badge-row">
+              <span class="badge badge-accent">${escapeHtml(app.platformLabel)}</span>
+              <span class="badge">User Manual</span>
+            </div>
+            <h1>${escapeHtml(app.name)} User Manual</h1>
+          </div>
+        </div>
+        <p class="hero-lead">${escapeHtml(manual.intro)}</p>
+        <div class="hero-actions">
+          <a class="btn btn-secondary" href="${escapeHtml(app.routes.detail)}">Back to ${escapeHtml(app.name)}</a>
+          <a class="btn btn-secondary" href="${escapeHtml(app.routes.support)}">Support &amp; FAQ</a>
+          <a class="btn btn-secondary" href="${escapeHtml(app.routes.privacy)}">Privacy Policy</a>
+        </div>
+      </header>
+
+      <div class="manual-layout">
+        <aside class="glass-card manual-toc">
+          <h2>Contents</h2>
+          <nav aria-label="Manual sections">
+            <ol>
+              ${tocLinks}
+              <li><a href="#settings-reference">Settings &amp; Controls</a></li>
+              <li><a href="#tips">Tips &amp; Best Practices</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <div class="manual-content">
+          ${sectionBlocks}
+
+          <section id="settings-reference" class="glass-card manual-section" aria-labelledby="settings-reference-heading">
+            <h2 id="settings-reference-heading">Settings &amp; Controls</h2>
+            <p class="manual-summary">Every user-facing control, available option, default value, and behavior in ${escapeHtml(app.name)}.</p>
+            <div class="settings-table-wrap">
+              <table class="settings-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Setting</th>
+                    <th scope="col">Options</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Effect</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${settingsRows}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="tips" class="glass-card manual-section" aria-labelledby="tips-heading">
+            <h2 id="tips-heading">Tips &amp; Best Practices</h2>
+            <ul class="prose-list manual-tips">
+              ${tipsHtml}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  `;
+
+  return renderLayout({
+    title: `${app.name} User Manual — ${SITE_CONFIG.brandName}`,
+    description: manual.intro,
+    canonicalPath: app.routes.manual,
+    origin,
+    bodyHtml,
+    currentNav: "apps",
   });
 }
 

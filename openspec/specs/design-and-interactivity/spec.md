@@ -19,7 +19,7 @@ Generates the PlatenicDesignSystem-aligned stylesheet (`styles.css`) supporting 
 - **AND** `DESIGN_TOKENS.spacing` equals `{ xxs: 4, xs: 6, sm: 8, md: 12, lg: 16, xl: 24 }`
 - **AND** `DESIGN_TOKENS.radii` equals `{ chip: 10, banner: 12, card: 16, modal: 22 }`
 - **AND** `DESIGN_TOKENS.metrics.minimumTouchTarget === 44`
-- **AND** the stylesheet includes `#00ccf0`, `#30d158`, `#ff9f0a`, `#ff453a`, `44px`, `[data-theme="dark"]`, `[data-theme="light"]`, `prefers-color-scheme: light` (scoped to `:root:not([data-theme="dark"])`), `backdrop-filter`, `focus-visible`, `tabular-nums`, `@media (max-width:`, and `prefers-reduced-motion: reduce`
+- **AND** the stylesheet includes `#00ccf0`, `#30d158`, `#ff9f0a`, `#ff453a`, `44px`, `[data-theme="dark"]`, `[data-theme="light"]`, `prefers-color-scheme: light` (scoped to `:root:not([data-theme="dark"])`), `backdrop-filter`, `focus-visible`, `tabular-nums`, `.manual-layout`, `.manual-toc`, `.manual-media-frame`, `.manual-video`, `.settings-table`, `@media (max-width:`, and `prefers-reduced-motion: reduce`
 
 ### Requirement: [UI-002] Portfolio Platform Filter and Theme Persistence Script
 `src/site/client.mjs` SHALL export `renderClientScript()` returning a zero-dependency IIFE that wires `[data-filter-platform]` buttons to filter `[data-app-card]` elements with live `[data-filter-status]` counts (no-op if absent), and wires `[data-theme-toggle]` to toggle `document.documentElement.dataset.theme` and persist it under `localStorage["platenic.theme"]`.
@@ -47,3 +47,11 @@ The script returned by `renderClientScript()` SHALL wire `[data-nav-toggle]` and
 - **WHEN** the user clicks a button with `data-copy-email="support@platenic.com"` in an environment providing `navigator.clipboard.writeText`
 - **THEN** `navigator.clipboard.writeText` is called with `"support@platenic.com"`
 - **AND** the button displays `"Copied"` text and updates `[data-copy-feedback]` (if present) after the clipboard promise resolves
+
+### Requirement: [UI-004] Reduced-Motion Manual Video Playback
+The script returned by `renderClientScript()` SHALL check `window.matchMedia("(prefers-reduced-motion: reduce)")` and pause every `[data-manual-video]` element while removing its `autoplay` attribute when reduced motion is preferred.
+
+#### Scenario: Manual videos pause automatically under prefers-reduced-motion
+- **WHEN** the script runs with `matchMedia` reporting `matches === true` for `(prefers-reduced-motion: reduce)` and a `[data-manual-video]` element is present
+- **THEN** `video.pause()` is called and `video.removeAttribute("autoplay")` is invoked
+- **AND** when `matches === false` or `matchMedia` is absent, `video.pause()` is not called

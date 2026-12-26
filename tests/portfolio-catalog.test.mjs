@@ -50,6 +50,7 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   );
   assert.deepEqual(ruler.routes, {
     detail: "/ruler/",
+    manual: "/ruler/manual/",
     privacy: "/ruler/privacy/",
     support: "/ruler/support/",
   });
@@ -68,6 +69,7 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   );
   assert.deepEqual(gauge.routes, {
     detail: "/gauge/",
+    manual: "/gauge/manual/",
     privacy: "/gauge/privacy/",
     support: "/gauge/support/",
   });
@@ -87,6 +89,7 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   );
   assert.deepEqual(stage.routes, {
     detail: "/stage/",
+    manual: "/stage/manual/",
     privacy: "/stage/privacy/",
     support: "/stage/support/",
   });
@@ -106,6 +109,7 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
   );
   assert.deepEqual(sentry.routes, {
     detail: "/sentry/",
+    manual: "/sentry/manual/",
     privacy: "/sentry/privacy/",
     support: "/sentry/support/",
   });
@@ -131,6 +135,42 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
     }
     assert.equal(Object.isFrozen(app), true);
     assert.equal(Object.isFrozen(app.routes), true);
+    assert.equal(Object.isFrozen(app.manual), true);
+    assert.equal(typeof app.manual.intro, "string");
+    assert.ok(app.manual.intro.length > 0);
+    assert.equal(Object.isFrozen(app.manual.sections), true);
+    assert.ok(app.manual.sections.length >= 3);
+    for (const section of app.manual.sections) {
+      assert.equal(Object.isFrozen(section), true);
+      assert.equal(typeof section.id, "string");
+      assert.equal(typeof section.title, "string");
+      assert.equal(typeof section.summary, "string");
+      assert.ok(Array.isArray(section.steps) && section.steps.length > 0);
+      assert.ok(Array.isArray(section.media) && section.media.length > 0);
+      for (const media of section.media) {
+        assert.equal(Object.isFrozen(media), true);
+        if (media.kind === "screenshot") {
+          assert.ok(media.files.webp.startsWith(`/assets/manual/${app.slug}/`));
+        } else if (media.kind === "animation") {
+          assert.ok(media.files.mp4.startsWith(`/assets/manual/${app.slug}/`));
+          assert.ok(media.files.webm.startsWith(`/assets/manual/${app.slug}/`));
+          assert.ok(media.files.poster.startsWith(`/assets/manual/${app.slug}/`));
+        } else {
+          assert.fail(`Unexpected media kind ${media.kind} on ${app.slug}`);
+        }
+      }
+    }
+    assert.equal(Object.isFrozen(app.manual.settings), true);
+    assert.ok(app.manual.settings.length >= 3);
+    for (const setting of app.manual.settings) {
+      assert.equal(Object.isFrozen(setting), true);
+      for (const field of ["name", "options", "defaultValue", "description"]) {
+        assert.equal(typeof setting[field], "string");
+        assert.ok(setting[field].length > 0);
+      }
+    }
+    assert.equal(Object.isFrozen(app.manual.tips), true);
+    assert.ok(app.manual.tips.length > 0);
   }
 
   assert.equal(getAppBySlug("unknown"), null);
@@ -160,7 +200,7 @@ test("[CAT-002] Ruler copy avoids internal jargon and Gauge covers core diagnost
   assert.match(rulerText, /uncertainty/i);
   assert.match(rulerText, /axis focus/i);
   assert.match(rulerText, /tap-to-copy/i);
-  for (const forbidden of ["SAM 2.1", "Core ML", "bundle-coreml-model", "Raycast"]) {
+  for (const forbidden of ["SAM 2.1", "Core ML", "bundle-coreml-model", "Raycast", "2D only", "Box Detection"]) {
     assert.equal(rulerText.includes(forbidden), false, `Forbidden jargon found: ${forbidden}`);
   }
 

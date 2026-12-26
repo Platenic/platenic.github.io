@@ -1,11 +1,13 @@
 // GENERATED FROM SPEC: openspec/specs/static-site-generator/spec.md — DO NOT EDIT MANUALLY
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderClientScript } from "./client.mjs";
 import { APPS, SITE_CONFIG } from "./data.mjs";
 import { renderFaviconSvg } from "./icons.mjs";
 import {
+  renderAppManualPage,
   renderAppPage,
   renderAppPrivacyPage,
   renderAppSupportPage,
@@ -15,6 +17,28 @@ import {
   renderNotFoundPage,
 } from "./render.mjs";
 import { renderStylesheet } from "./styles.mjs";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const MANUAL_ASSETS_DIR = path.join(REPO_ROOT, "assets/manual");
+
+async function collectBinaryAssets(baseDir, prefix = "") {
+  const entries = [];
+  if (!existsSync(baseDir)) {
+    return entries;
+  }
+  const dirents = await readdir(baseDir, { withFileTypes: true });
+  dirents.sort((a, b) => a.name.localeCompare(b.name));
+  for (const dirent of dirents) {
+    const absPath = path.join(baseDir, dirent.name);
+    const relPath = prefix ? `${prefix}/${dirent.name}` : dirent.name;
+    if (dirent.isDirectory()) {
+      entries.push(...(await collectBinaryAssets(absPath, relPath)));
+    } else if (dirent.isFile()) {
+      entries.push({ absPath, relPath });
+    }
+  }
+  return entries;
+}
 
 function normalizeOrigin(origin) {
   const raw = typeof origin === "string" && origin.trim() ? origin.trim() : SITE_CONFIG.defaultOrigin;
@@ -55,6 +79,10 @@ export async function buildSite({ outDir = "dist", origin = SITE_CONFIG.defaultO
   for (const app of APPS) {
     fileMap.set(`${app.slug}/index.html`, renderAppPage(app.slug, { origin: cleanOrigin }));
     fileMap.set(
+      `${app.slug}/manual/index.html`,
+      renderAppManualPage(app.slug, { origin: cleanOrigin })
+    );
+    fileMap.set(
       `${app.slug}/privacy/index.html`,
       renderAppPrivacyPage(app.slug, { origin: cleanOrigin })
     );
@@ -62,17 +90,30 @@ export async function buildSite({ outDir = "dist", origin = SITE_CONFIG.defaultO
       `${app.slug}/support/index.html`,
       renderAppSupportPage(app.slug, { origin: cleanOrigin })
     );
-    canonicalRoutes.push(app.routes.detail, app.routes.privacy, app.routes.support);
+    canonicalRoutes.push(
+      app.routes.detail,
+      app.routes.manual,
+      app.routes.privacy,
+      app.routes.support
+    );
   }
 
   fileMap.set("robots.txt", renderRobotsTxt(cleanOrigin));
   fileMap.set("sitemap.xml", renderSitemapXml(cleanOrigin, canonicalRoutes));
 
-  const sortedFiles = [...fileMap.keys()].sort();
+  const binaryAssets = await collectBinaryAssets(MANUAL_ASSETS_DIR, "assets/manual");
+  const binaryMap = new Map(binaryAssets.map((entry) => [entry.relPath, entry.absPath]));
+
+  const sortedFiles = [...new Set([...fileMap.keys(), ...binaryMap.keys()])].sort();
   for (const relPath of sortedFiles) {
     const absPath = path.join(resolvedOutDir, relPath);
     await mkdir(path.dirname(absPath), { recursive: true });
-    await writeFile(absPath, fileMap.get(relPath), "utf8");
+    if (binaryMap.has(relPath)) {
+      const buf = await readFile(binaryMap.get(relPath));
+      await writeFile(absPath, buf);
+    } else {
+      await writeFile(absPath, fileMap.get(relPath), "utf8");
+    }
   }
 
   return { outDir: resolvedOutDir, files: sortedFiles };

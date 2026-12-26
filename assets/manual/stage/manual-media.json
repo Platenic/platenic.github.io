@@ -1,0 +1,60 @@
+{
+  "appearance": "dark",
+  "assets": [
+    {
+      "alt": "Stage macOS studio window in dark mode with active virtual camera overlays and inspector controls",
+      "caption": "Stage Studio with independent Eyes, Ears, and Body overlays active.",
+      "files": {
+        "webp": "/assets/manual/stage/studio-overlays.webp"
+      },
+      "height": 620,
+      "id": "studio-overlays",
+      "kind": "screenshot",
+      "sectionId": "overview",
+      "width": 960
+    },
+    {
+      "alt": "Stage macOS studio window in dark mode showing Privacy Cover active",
+      "caption": "One-click Privacy Cover standby screen for stepping away from a call.",
+      "files": {
+        "webp": "/assets/manual/stage/studio-privacy-cover.webp"
+      },
+      "height": 620,
+      "id": "studio-privacy-cover",
+      "kind": "screenshot",
+      "sectionId": "controls",
+      "width": 960
+    },
+    {
+      "alt": "Stage macOS menu bar quick-toggle popover in dark mode",
+      "caption": "Menu bar popover for instant Freeze Frame, Privacy Cover, and overlay toggles.",
+      "files": {
+        "webp": "/assets/manual/stage/menubar-quick-controls.webp"
+      },
+      "height": 460,
+      "id": "menubar-quick-controls",
+      "kind": "screenshot",
+      "sectionId": "menubar",
+      "width": 380
+    },
+    {
+      "alt": "Animated Stage studio walkthrough toggling Eyes, Hair, Ears, Body overlays, Freeze Frame, and Privacy Cover",
+      "caption": "Switching body-part overlays, engaging Freeze Frame, and toggling Privacy Cover.",
+      "files": {
+        "mp4": "/assets/manual/stage/overlay-switching.mp4",
+        "poster": "/assets/manual/stage/overlay-switching-poster.webp",
+        "webm": "/assets/manual/stage/overlay-switching.webm"
+      },
+      "fps": 20,
+      "frameCount": 80,
+      "height": 620,
+      "id": "overlay-switching",
+      "kind": "animation",
+      "sectionId": "overlays",
+      "width": 960
+    }
+  ],
+  "schemaVersion": 1,
+  "slug": "stage",
+  "uiFingerprint": "9b34ae4ab1f22b475af390f23a9ffbf50acae8769c21908c59d16d6ae6f70a18"
+}

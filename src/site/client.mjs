@@ -146,10 +146,32 @@ export function renderClientScript() {
     });
   }
 
+  function initManualVideos() {
+    if (typeof window.matchMedia !== "function") {
+      return;
+    }
+    var mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!mediaQuery || !mediaQuery.matches) {
+      return;
+    }
+    var videos = Array.prototype.slice.call(
+      document.querySelectorAll("[data-manual-video]")
+    );
+    videos.forEach(function (video) {
+      if (typeof video.removeAttribute === "function") {
+        video.removeAttribute("autoplay");
+      }
+      if (typeof video.pause === "function") {
+        video.pause();
+      }
+    });
+  }
+
   initThemeToggle();
   initPlatformFilters();
   initNavDrawer();
   initCopyEmailButtons();
+  initManualVideos();
 })();
 `;
 }

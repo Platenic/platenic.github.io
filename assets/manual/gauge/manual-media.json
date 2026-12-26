@@ -1,0 +1,60 @@
+{
+  "appearance": "dark",
+  "assets": [
+    {
+      "alt": "Gauge dark-mode menu bar popover showing Excellent score and healthy DNS and HTTP latencies",
+      "caption": "Excellent connection tier (score in the 90s) with active menu bar dial.",
+      "files": {
+        "webp": "/assets/manual/gauge/popover-excellent.webp"
+      },
+      "height": 616,
+      "id": "popover-excellent",
+      "kind": "screenshot",
+      "sectionId": "overview",
+      "width": 392
+    },
+    {
+      "alt": "Gauge dark-mode menu bar popover showing Fair score with warning indicators and timed-out endpoints",
+      "caption": "Fair tier highlighting elevated latency and endpoint timeouts.",
+      "files": {
+        "webp": "/assets/manual/gauge/popover-fair.webp"
+      },
+      "height": 616,
+      "id": "popover-fair",
+      "kind": "screenshot",
+      "sectionId": "scoring",
+      "width": 392
+    },
+    {
+      "alt": "Gauge dark-mode menu bar popover showing Offline paused state with Resume and Refresh controls",
+      "caption": "Offline and paused state with offline dial slash and recovery actions.",
+      "files": {
+        "webp": "/assets/manual/gauge/popover-offline.webp"
+      },
+      "height": 616,
+      "id": "popover-offline",
+      "kind": "screenshot",
+      "sectionId": "controls",
+      "width": 392
+    },
+    {
+      "alt": "Animated loop of Gauge menu bar dial and popover transitioning across connection quality tiers",
+      "caption": "Live dial transitions across Excellent, Fair, Offline (Paused), and recovery.",
+      "files": {
+        "mp4": "/assets/manual/gauge/tier-transition.mp4",
+        "poster": "/assets/manual/gauge/tier-transition-poster.webp",
+        "webm": "/assets/manual/gauge/tier-transition.webm"
+      },
+      "fps": 20,
+      "frameCount": 80,
+      "height": 616,
+      "id": "tier-transition",
+      "kind": "animation",
+      "sectionId": "dial",
+      "width": 392
+    }
+  ],
+  "schemaVersion": 1,
+  "slug": "gauge",
+  "uiFingerprint": "167998c1a2ae717332ab1f25910993360f9818d0102eae39d12a1f117aa20d30"
+}
