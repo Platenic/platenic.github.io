@@ -1,6 +1,13 @@
-MIT License
+# Licensing — platenic.github.io
 
-Copyright (c) 2026 Platenic
+This repository uses a **split license**:
+
+## 1. Website Source Code (MIT License)
+
+The static site generator source code, build scripts, and tests located under
+`src/`, `tests/`, and `scripts/` are licensed under the MIT License:
+
+Copyright (c) 2026 Platenic [TODO: Legal Entity Suffix]
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +26,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## 2. Brand Assets, Media, Icons & Copy (All Rights Reserved)
+
+Copyright (c) 2026 Platenic [TODO: Legal Entity Suffix]. All rights reserved.
+
+The Platenic name, trademarks, logos, bespoke brand and app icons (including
+SVG artwork embedded in `src/site/icons.mjs`), all files under `assets/`
+(including manual screenshots, animations, and poster images), and all
+marketing, user manual, and legal text copy are proprietary and are **NOT**
+licensed under the MIT License. No part of these brand materials, media assets,
+or copy may be copied, redistributed, modified, or used commercially without
+the prior written permission of Platenic.

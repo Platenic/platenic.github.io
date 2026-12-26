@@ -33,22 +33,22 @@
     "openspec/specs/portfolio-catalog/spec.md": {
       "code": {
         "src/site/data.mjs": {
-          "sha256": "1a8f5db408444bb0207a97e3d8c7bbdaf7cb9bb383c362c42d626b4026a3f269"
+          "sha256": "a9a87b5415bb4b449aee7f6ec873724fe23a4d928cd7e2c46eb195a20f13d599"
         },
         "src/site/icons.mjs": {
-          "sha256": "371a63a520a2698ee2974f7f172489ccaaf66c6bf1bd9a145c01c28353d44782"
+          "sha256": "474a0c591020d58d1f4e7730f6fe1c3422f0c07e5c05a814ff7c1b087d475f74"
         }
       },
-      "generated_by": "gemini",
+      "generated_by": "antigravity",
       "requirements": [
         "CAT-001",
         "CAT-002",
         "CAT-003"
       ],
-      "spec_sha256": "709227f47bbf2985b961e73d2f0d6dbbab998ff81b063507fd932cc3753d563e",
+      "spec_sha256": "a72d94791f17650f6d63589093835dca8babe37abf29188b92151c8e2d6bd63e",
       "tests": {
         "tests/portfolio-catalog.test.mjs": {
-          "sha256": "0f6d7e8a781450d7413989c8d6a9a0e53456a26453509f9117c622d909b7dc20",
+          "sha256": "ce3726f0c28d1a0dd475469294109216f37bd969678047ffeea8b5309ed7d683",
           "traced_requirements": [
             "CAT-001",
             "CAT-002",
@@ -60,13 +60,13 @@
     "openspec/specs/static-site-generator/spec.md": {
       "code": {
         "src/site/build.mjs": {
-          "sha256": "64f96b985e74764a369f27e0ede1df27f3342b464c5a7f6d2b697ce896503b28"
+          "sha256": "096e1cacb6f00901cfe3527113c9315f8139263d7442a9cd6523f369a81aa9f5"
         },
         "src/site/render.mjs": {
-          "sha256": "0acdab4017fad206c1c6fe212b09e97410ab8bb24156823b38e7752dee8dc091"
+          "sha256": "a49bc45ffa846c7ed84b438e064a215459699a233f6b759dfc7e7c9ea7f81317"
         }
       },
-      "generated_by": "gemini",
+      "generated_by": "antigravity",
       "requirements": [
         "SITE-001",
         "SITE-002",
@@ -75,10 +75,10 @@
         "SITE-005",
         "SITE-006"
       ],
-      "spec_sha256": "8d16b050aefa3003322eb2c6135408b1b1a49275a27807e311d12193e390157d",
+      "spec_sha256": "9f59b8b73b46c45a463f3e8600e4504ada81f3476f874a8ccd0389eff78512b6",
       "tests": {
         "tests/static-site-generator.test.mjs": {
-          "sha256": "832abbffee45fc55ce976f33888542e75dad0d911e2a356b274a9797a9af895b",
+          "sha256": "b882cf0b8c883d0336c8fae94be6670349467842ada20a88aff8c5b6045387ca",
           "traced_requirements": [
             "SITE-001",
             "SITE-002",

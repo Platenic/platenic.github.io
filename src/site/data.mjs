@@ -14,12 +14,16 @@ export const SITE_CONFIG = deepFreeze({
   brandName: "Platenic",
   tagline: "Precision Apple apps built for clarity and privacy.",
   description:
-    "Platenic builds focused, native iOS and macOS utilities with on-device processing and zero tracking.",
-  defaultOrigin: "https://platenic.github.io",
+    "Focused native iOS and macOS utilities built with on-device processing and zero tracking.",
+  defaultOrigin: "https://platenic.com",
   plannedCustomDomain: "platenic.com",
+  effectiveDate: "2026-12-26",
+  legalEntity: "Platenic [TODO: Legal Entity Suffix]",
   supportEmail: "support@platenic.com",
   privacyEmail: "privacy@platenic.com",
   githubUrl: "https://github.com/Platenic",
+  appleEulaUrl: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  appleRefundUrl: "https://reportaproblem.apple.com",
   navLinks: [
     { id: "apps", label: "Apps", href: "/" },
     { id: "privacy", label: "Privacy", href: "/privacy/" },
@@ -30,7 +34,7 @@ export const SITE_CONFIG = deepFreeze({
 export const APPS = deepFreeze([
   {
     slug: "ruler",
-    name: "Ruler",
+    name: "Platenic Ruler",
     tagline: "3D object measurement on iPhone Pro and iPad Pro.",
     summary:
       "Tap an object to inspect its width, height, and depth as a live 3D cuboid with interactive two-sided rulers, standoff handles, and uncertainty readouts.",
@@ -231,7 +235,7 @@ export const APPS = deepFreeze([
   },
   {
     slug: "gauge",
-    name: "Gauge",
+    name: "Platenic Gauge",
     tagline: "Live connection quality in your Mac menu bar.",
     summary:
       "A lightweight Apple silicon menu bar utility that scores real-time DNS and HTTPS responsiveness on a 0–100 scale with a crisp speedometer dial.",
@@ -239,9 +243,9 @@ export const APPS = deepFreeze([
     platformLabel: "macOS 26+",
     category: "Utilities",
     deviceRequirement:
-      "Gauge requires a Mac with Apple silicon running macOS 26 or later.",
+      "Platenic Gauge requires a Mac with Apple silicon running macOS 26 or later.",
     privacySummary:
-      "All data is processed on-device. Gauge does not track you or collect personal data.",
+      "All scoring and display happen on-device with zero tracking or personal data collection. Outbound diagnostic DNS and HTTPS probes (cookies disabled) reach public endpoints operated by Cloudflare, Google, Quad9, Cisco OpenDNS, Apple, and AWS.",
     status: "In Development",
     routes: {
       detail: "/gauge/",
@@ -427,7 +431,7 @@ export const APPS = deepFreeze([
           name: "About Gauge",
           options: "Modal sheet",
           defaultValue: "Menu bar popover",
-          description: "Shows version, privacy summary, and quick links to the portfolio, Support, Privacy Policy, and User Manual.",
+          description: "Shows version, privacy summary, diagnostic disclaimer, and quick links to the portfolio, Terms, Support, Privacy Policy, and User Manual.",
         },
         {
           name: "Quit Gauge",
@@ -445,7 +449,7 @@ export const APPS = deepFreeze([
   },
   {
     slug: "stage",
-    name: "Stage",
+    name: "Platenic Stage",
     tagline: "Virtual camera studio with independent overlays for your Mac.",
     summary:
       "Transform your webcam feed with independent virtual overlays for Eyes, Hair, Ears, and Body — all processed on-device and broadcast to FaceTime, Zoom, Teams, Meet, and OBS.",
@@ -453,9 +457,9 @@ export const APPS = deepFreeze([
     platformLabel: "macOS 26+",
     category: "Video",
     deviceRequirement:
-      "Stage requires a Mac with Apple silicon running macOS 26 or later.",
+      "Platenic Stage requires a Mac with Apple silicon running macOS 26 or later.",
     privacySummary:
-      "All camera frames, face tracking, and virtual overlays are processed strictly on-device. Stage does not track you or collect personal data.",
+      "All camera frames, face tracking, and virtual overlays are processed strictly on-device. Platenic Stage does not track you or collect personal data.",
     status: "In Development",
     routes: {
       detail: "/stage/",
@@ -510,7 +514,7 @@ export const APPS = deepFreeze([
       {
         question: "How do I enable Platenic Stage Camera in Zoom, FaceTime, or Meet?",
         answer:
-          "Click Enable Virtual Camera in Stage Studio and approve the Camera Extension in System Settings under Login Items & Extensions. Then pick Platenic Stage Camera in your video call app.",
+          "Platenic Stage activates its Camera Extension automatically on launch. When prompted, click Open Extension Settings to approve it in System Settings under Login Items & Extensions, then pick Platenic Stage Camera in your video call app.",
       },
       {
         question: "Can I style Eyes, Hair, Ears, and Body separately?",
@@ -534,7 +538,7 @@ export const APPS = deepFreeze([
             "Stage Studio pairs a live 16:9 preview with an inspector sidebar so you can dial in each body-part overlay before joining a call.",
           steps: [
             "Open Stage Studio, grant Camera permission, and select your physical webcam (Stage excludes its own virtual output to prevent feedback loops).",
-            "Click Enable Virtual Camera and approve the extension under System Settings → General → Login Items & Extensions.",
+            "Platenic Stage activates the virtual camera automatically; if approval is needed, click Open Extension Settings and allow it under System Settings → General → Login Items & Extensions.",
             "Choose Platenic Stage Camera as your video source in FaceTime, Zoom, Teams, Google Meet, Discord, or OBS.",
           ],
           media: [
@@ -664,8 +668,8 @@ export const APPS = deepFreeze([
     },
   },
   {
-    slug: "sentry",
-    name: "Sentry",
+    slug: "guard",
+    name: "Platenic Guard",
     tagline: "Private motion and Bluetooth security camera for iPhone and iPad.",
     summary:
       "Turn an iPhone or iPad into an on-device security camera triggered by camera motion detection or Bluetooth Low Energy (BLE) — recording video clips strictly to a local in-app Event Library.",
@@ -673,15 +677,15 @@ export const APPS = deepFreeze([
     platformLabel: "iOS 26+",
     category: "Utilities",
     deviceRequirement:
-      "Sentry requires an iPhone or iPad with a built-in video camera running iOS 26 or later.",
+      "Platenic Guard requires an iPhone or iPad with a built-in video camera running iOS 26 or later.",
     privacySummary:
-      "All camera frames, motion detection, and Bluetooth triggers run strictly on-device with zero cloud uploads or tracking. Recorded clips stay inside your local in-app Event Library and Sentry never accesses Apple Photos.",
+      "All camera frames, motion detection, and Bluetooth triggers run strictly on-device with zero cloud uploads or tracking. Recorded clips stay inside your local in-app Event Library, are excluded from iCloud Backup (clips are removed if you uninstall the app), and Guard never accesses Apple Photos.",
     status: "In Development",
     routes: {
-      detail: "/sentry/",
-      manual: "/sentry/manual/",
-      privacy: "/sentry/privacy/",
-      support: "/sentry/support/",
+      detail: "/guard/",
+      manual: "/guard/manual/",
+      privacy: "/guard/privacy/",
+      support: "/guard/support/",
     },
     features: [
       {
@@ -690,9 +694,9 @@ export const APPS = deepFreeze([
           "Detects movement in real time using frame differencing with Low, Medium, and High sensitivity presets, warmup frames, and spike debouncing.",
       },
       {
-        title: "BLE Remote Triggers",
+        title: "Encrypted BLE Remote Triggers",
         description:
-          "Trigger recordings manually using a custom Bluetooth Low Energy (BLE) button or a second iPhone or iPad running Sentry in Remote Mode.",
+          "Trigger recordings manually using a paired Bluetooth Low Energy (BLE) button or a second iPhone or iPad running Platenic Guard in Remote Mode with encrypted OS bonding.",
       },
       {
         title: "Fixed & Motion-Extended Clips",
@@ -705,47 +709,48 @@ export const APPS = deepFreeze([
           "Browse, filter by Motion or Bluetooth trigger, play back inline, export via the system share sheet, delete clips, and prune automatically by capacity.",
       },
       {
-        title: "Stealth Dim Overlay & Optional Audio",
+        title: "Low-Power Dim & Optional Audio",
         description:
-          "Dim the screen while armed with double-tap wake, and toggle microphone audio recording with automatic video-only fallback when audio access is off.",
+          "Dim the screen while armed with a subtle status indicator and VoiceOver-accessible double-tap wake, and opt in to microphone audio recording (Off by default).",
       },
       {
         title: "Private by Architecture",
         description:
-          "Processes every frame and Bluetooth signal strictly on-device with zero cloud uploads, accounts, trackers, or Apple Photos library access.",
+          "Processes every frame and Bluetooth signal strictly on-device with zero cloud uploads, iCloud Backup exclusion, no accounts, no trackers, and zero Apple Photos library access.",
       },
     ],
     privacyHighlights: [
       "All camera frames, motion analysis, and Bluetooth triggers remain strictly on your device.",
       "Zero analytics SDKs, advertising identifiers, cloud servers, or third-party trackers.",
-      "Recorded video clips live exclusively in your local in-app Event Library — never Apple Photos.",
+      "Recorded video clips live exclusively in your local in-app Event Library, excluded from iCloud Backup — never Apple Photos.",
+      "Remote Bluetooth commands require encrypted OS-level pairing and bonding.",
       "No user accounts, remote telemetry, or personal data collection of any kind.",
     ],
     faqs: [
       {
-        question: "Which devices support Sentry?",
+        question: "Which devices support Platenic Guard?",
         answer:
-          "Sentry requires an iPhone or iPad with a built-in video camera running iOS 26 or later.",
+          "Platenic Guard requires an iPhone or iPad with a built-in video camera running iOS 26 or later.",
       },
       {
         question: "How does the Bluetooth trigger work?",
         answer:
-          "Sentry uses Bluetooth Low Energy (BLE) so you can pair a custom BLE trigger button or run Sentry in Remote Mode on a second iPhone or iPad to arm, disarm, trigger, and stop recordings.",
+          "Platenic Guard uses encrypted Bluetooth Low Energy (BLE) pairing so you can connect a BLE trigger button or run Platenic Guard in Remote Mode on a second iPhone or iPad to arm, disarm, trigger, and stop recordings.",
       },
       {
         question: "Where are recorded video clips saved?",
         answer:
-          "Clips are saved strictly inside Sentry's local in-app Event Library within the app sandbox. Sentry never accesses Apple Photos, and you can export individual clips via the system share sheet.",
+          "Clips are saved strictly inside Platenic Guard's local in-app Event Library within the app sandbox and excluded from iCloud Backup. Guard never accesses Apple Photos; export important clips via the system share sheet before uninstalling.",
       },
       {
-        question: "What happens if microphone permission is denied?",
+        question: "Is audio recorded by default?",
         answer:
-          "Sentry gracefully falls back to recording video-only clips without interrupting motion detection or Bluetooth triggers.",
+          "No. Audio Recording defaults to Off. If you opt in and deny microphone permission, Platenic Guard gracefully records video-only clips.",
       },
     ],
     manual: {
       intro:
-        "Sentry turns an iPhone or iPad into a private, on-device security camera triggered by camera motion detection or Bluetooth Low Energy (BLE). Recorded clips remain exclusively inside the in-app Event Library — never Apple Photos and never in the cloud.",
+        "Platenic Guard turns an iPhone or iPad into a private, on-device security camera triggered by camera motion detection or encrypted Bluetooth Low Energy (BLE). Recorded clips remain exclusively inside the in-app Event Library — excluded from iCloud Backup and never accessing Apple Photos.",
       sections: [
         {
           id: "camera",
@@ -755,58 +760,58 @@ export const APPS = deepFreeze([
           steps: [
             "Position your iPhone or iPad on a steady surface and pick front or rear camera with the camera switch button.",
             "Choose Motion sensitivity (Low, Medium, or High) and review the amber threshold bar inside the 8-step motion meter.",
-            "Tap Arm to start the arming delay countdown; once armed, Sentry records automatically when motion crosses the threshold.",
+            "Tap Arm to start the arming delay countdown; once armed, Platenic Guard records automatically when motion crosses the threshold.",
           ],
           media: [
             {
               id: "camera-armed",
               kind: "screenshot",
-              alt: "Sentry iOS Camera mode armed in dark mode with motion level bar and controls",
+              alt: "Platenic Guard iOS Camera mode armed in dark mode with motion level bar and controls",
               caption: "Armed Camera mode with live 8-step motion meter and sensitivity control.",
               files: {
-                webp: "/assets/manual/sentry/camera-armed.webp",
+                webp: "/assets/manual/guard/camera-armed.webp",
               },
             },
             {
               id: "camera-recording",
               kind: "screenshot",
-              alt: "Sentry iOS Camera mode actively recording a clip in dark mode",
+              alt: "Platenic Guard iOS Camera mode actively recording a clip in dark mode",
               caption: "Active motion-triggered recording saving straight to the local Event Library.",
               files: {
-                webp: "/assets/manual/sentry/camera-recording.webp",
+                webp: "/assets/manual/guard/camera-recording.webp",
               },
             },
             {
               id: "arm-and-motion-trigger",
               kind: "animation",
-              alt: "Animated loop of Sentry motion meter triggering a recording and saving a local clip",
+              alt: "Animated loop of Platenic Guard motion meter triggering a recording and saving a local clip",
               caption: "Motion rising across the trigger threshold, recording, and saving locally.",
               files: {
-                mp4: "/assets/manual/sentry/arm-and-motion-trigger.mp4",
-                webm: "/assets/manual/sentry/arm-and-motion-trigger.webm",
-                poster: "/assets/manual/sentry/arm-and-motion-trigger-poster.webp",
+                mp4: "/assets/manual/guard/arm-and-motion-trigger.mp4",
+                webm: "/assets/manual/guard/arm-and-motion-trigger.webm",
+                poster: "/assets/manual/guard/arm-and-motion-trigger-poster.webp",
               },
             },
           ],
         },
         {
           id: "remote",
-          title: "2. Remote Mode & Bluetooth LE Triggers",
+          title: "2. Remote Mode & Encrypted Bluetooth LE Triggers",
           summary:
             "Switch a second iPhone or iPad to Remote Mode — or pair a compatible BLE trigger button — to arm, disarm, trigger recordings, and check live camera status.",
           steps: [
             "Select Remote in the top mode switcher on your controller device.",
-            "Pick a nearby Sentry camera discovered over Bluetooth Low Energy to view arm state, motion trigger status, and local clip count.",
+            "Pick a nearby Platenic Guard camera discovered over Bluetooth Low Energy and complete the one-time encrypted pairing prompt.",
             "Use Trigger Record, Disarm, or Reconnect directly over BLE without Wi-Fi or cloud accounts.",
           ],
           media: [
             {
               id: "remote-mode",
               kind: "screenshot",
-              alt: "Sentry iOS Remote mode in dark mode for Bluetooth camera control",
-              caption: "Remote mode discovers nearby Sentry cameras over Bluetooth LE.",
+              alt: "Platenic Guard iOS Remote mode in dark mode for Bluetooth camera control",
+              caption: "Remote mode discovers nearby Platenic Guard cameras over Bluetooth LE.",
               files: {
-                webp: "/assets/manual/sentry/remote-mode.webp",
+                webp: "/assets/manual/guard/remote-mode.webp",
               },
             },
           ],
@@ -825,10 +830,10 @@ export const APPS = deepFreeze([
             {
               id: "settings-battery",
               kind: "screenshot",
-              alt: "Sentry iOS Settings screen showing trigger, recording, and battery conservation options",
+              alt: "Platenic Guard iOS Settings screen showing trigger, recording, and battery conservation options",
               caption: "Trigger, Recording Duration, and Battery & Power settings overview.",
               files: {
-                webp: "/assets/manual/sentry/settings-battery.webp",
+                webp: "/assets/manual/guard/settings-battery.webp",
               },
             },
           ],
@@ -837,20 +842,20 @@ export const APPS = deepFreeze([
           id: "library",
           title: "4. Local In-App Event Library",
           summary:
-            "Every recorded clip stays sandboxed inside Sentry's Event Library. Filter by Motion or Bluetooth trigger, review inline, export selectively via the system share sheet, or prune automatically.",
+            "Every recorded clip stays sandboxed inside Platenic Guard's Event Library (excluded from iCloud Backup). Filter by Motion or Bluetooth trigger, review inline, export selectively via the system share sheet, or prune automatically.",
           steps: [
             "Open Library from the bottom control bar to browse saved clips chronologically.",
             "Filter by All, Motion, or Bluetooth to locate specific events quickly.",
-            "Share or delete clips individually — Sentry never requests access to Apple Photos.",
+            "Share or delete clips individually — Platenic Guard never requests access to Apple Photos.",
           ],
           media: [
             {
               id: "event-library",
               kind: "screenshot",
-              alt: "Sentry iOS local Event Library displaying recorded Motion and Bluetooth clips",
+              alt: "Platenic Guard iOS local Event Library displaying recorded Motion and Bluetooth clips",
               caption: "Local in-app Event Library with Motion and Bluetooth filters — never touches Apple Photos.",
               files: {
-                webp: "/assets/manual/sentry/event-library.webp",
+                webp: "/assets/manual/guard/event-library.webp",
               },
             },
           ],
@@ -873,18 +878,18 @@ export const APPS = deepFreeze([
           name: "Bluetooth Trigger",
           options: "On · Off",
           defaultValue: "On",
-          description: "Listens for paired BLE buttons and Remote Mode commands (overrides cooldown for manual triggers).",
+          description: "Listens for paired BLE buttons and encrypted Remote Mode commands (overrides cooldown for manual triggers).",
         },
         {
           name: "Recording Mode & Duration",
           options: "Fixed (5–300 s) · Motion-Extended",
-          defaultValue: "Motion-Extended (15 s / 120 s)",
+          defaultValue: "Fixed (30 s)",
           description: "Controls whether clips stop after a fixed length or keep extending while motion continues.",
         },
         {
           name: "Arming Delay & Cooldown",
           options: "Configurable seconds",
-          defaultValue: "5 s delay · 10 s cooldown",
+          defaultValue: "5 s delay · 5 s cooldown",
           description: "Gives you time to leave the frame before arming and avoids rapid back-to-back motion triggers.",
         },
         {
@@ -900,28 +905,28 @@ export const APPS = deepFreeze([
           description: "Suspends the camera feed when only Bluetooth triggers are active to reduce power draw.",
         },
         {
-          name: "Proximity Screen-Off & Stealth Dim",
+          name: "Proximity Screen-Off & Low-Power Dim",
           options: "On · Off",
           defaultValue: "On",
-          description: "Dims the screen while armed (double-tap to wake) and powers down display output when covered.",
+          description: "Dims the screen with a subtle indicator while armed (double-tap or VoiceOver action to wake) to save OLED battery.",
         },
         {
           name: "Auto-Disarm Battery Guard",
           options: "Configurable % threshold",
-          defaultValue: "15%",
+          defaultValue: "5%",
           description: "Automatically disarms monitoring before battery drains completely.",
         },
         {
           name: "Audio Recording",
           options: "On · Off",
-          defaultValue: "On (video-only fallback)",
-          description: "Captures microphone audio when granted; cleanly records video-only if microphone access is denied.",
+          defaultValue: "Off",
+          description: "Opt-in microphone capture; cleanly records video-only if Off or microphone access is denied.",
         },
       ],
       tips: [
         "For long unattended runs, turn on Airplane Mode with Bluetooth enabled and iOS Low Power Mode.",
-        "Use Stealth Dim with a double-tap wake gesture so the screen stays inconspicuous overnight.",
-        "Export important clips via the share sheet — uninstalling Sentry removes its sandboxed Event Library.",
+        "Use Low-Power Dim with a double-tap wake gesture (or VoiceOver action) to reduce display energy overnight.",
+        "Export important clips via the share sheet — clips are excluded from iCloud Backup and removed if you uninstall Platenic Guard.",
       ],
     },
   },

@@ -1,21 +1,18 @@
 # Platenic Website (`platenic.github.io`)
 
-Official company website and Apple application portfolio for **Platenic**, hosted on GitHub Pages at [`https://platenic.github.io/`](https://platenic.github.io/) and governed by the **Spec-as-Source** workflow (`openspec/specs/`).
+Official company website and Apple application portfolio for **Platenic**, hosted on GitHub Pages at [`https://platenic.com/`](https://platenic.com/) and governed by the **Spec-as-Source** workflow (`openspec/specs/`).
 
 ## Routes
 
-- `/` — Company overview & filterable Apple app portfolio (**Ruler** and **Gauge**)
-- `/ruler/` — Ruler app showcase (iOS 26+)
-- `/ruler/privacy/` — Ruler App Store privacy policy
-- `/ruler/support/` — Ruler App Store support & FAQ
-- `/gauge/` — Gauge app showcase (macOS 26+)
-- `/gauge/privacy/` — Gauge Mac App Store privacy policy
-- `/gauge/support/` — Gauge Mac App Store support & FAQ
+- `/` — Company overview & filterable Apple app portfolio (**Platenic Ruler**, **Platenic Gauge**, **Platenic Stage**, **Platenic Guard**)
+- `/<slug>/` — App showcase pages (`ruler`, `gauge`, `stage`, `guard`)
+- `/<slug>/manual/` — Dark-mode user manuals
+- `/<slug>/privacy/` — App Store privacy policies
+- `/<slug>/support/` — App Store support & FAQs
 - `/privacy/` — Platenic company privacy policy
 - `/support/` — Platenic company support & contact
+- `/terms/` — Terms of Use, Apple Standard EULA supplement, per-app disclaimers, and legal notice
 - `/404.html` — Custom GitHub Pages 404 page
-
-All internal links and asset references use root-relative paths so attaching the custom domain `platenic.com` later requires zero code changes.
 
 ## Tech Stack
 
@@ -28,7 +25,7 @@ All internal links and asset references use root-relative paths so attaching the
 
 ```bash
 # Build static site into dist/
-node src/site/build.mjs --out dist
+node src/site/build.mjs --out dist --origin https://platenic.com
 
 # Preview dist/ locally (Python 3 stdlib server)
 python3 -m http.server 8080 --directory dist
@@ -37,17 +34,9 @@ python3 -m http.server 8080 --directory dist
 node --test tests/*.test.mjs
 
 # Spec-as-Source verification
-./spec init
 ./spec check
 openspec validate --all --strict
 ```
-
-## Attaching Custom Domain `platenic.com` Later
-
-1. In GitHub repository **Settings → Pages → Custom domain**, enter `platenic.com` (or commit a `CNAME` file containing `platenic.com` to the repository root or build output).
-2. Configure DNS at your registrar (`A` records for GitHub Pages apex IPs or `CNAME` for `www.platenic.com` → `platenic.github.io`).
-3. Enable **Enforce HTTPS** in Pages settings.
-4. Optionally pass `--origin https://platenic.com` to `node src/site/build.mjs` in `.github/workflows/deploy-pages.yml` so canonical URLs, Open Graph tags, `robots.txt`, and `sitemap.xml` emit the custom domain.
 
 ## Syncing Template Tooling
 

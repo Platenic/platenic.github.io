@@ -5,7 +5,7 @@ function normalizeKnownSlug(slug) {
     throw new RangeError(`Unsupported app slug: ${String(slug)}`);
   }
   const normalized = slug.trim().toLowerCase();
-  if (normalized !== "ruler" && normalized !== "gauge" && normalized !== "stage" && normalized !== "sentry") {
+  if (normalized !== "ruler" && normalized !== "gauge" && normalized !== "stage" && normalized !== "guard") {
     throw new RangeError(`Unsupported app slug: ${slug}`);
   }
   return normalized;
@@ -120,16 +120,16 @@ function renderStageIconSvg() {
   ].join("\n");
 }
 
-function renderSentryIconSvg() {
+function renderGuardIconSvg() {
   return [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Sentry camera aperture shield icon">',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Platenic Guard camera aperture shield icon">',
     '  <defs>',
-    '    <radialGradient id="sentry-icon-bg" cx="50%" cy="40%" r="68%">',
+    '    <radialGradient id="guard-icon-bg" cx="50%" cy="40%" r="68%">',
     '      <stop offset="0%" stop-color="#0f2544"/>',
     '      <stop offset="100%" stop-color="#050b16"/>',
     '    </radialGradient>',
     '  </defs>',
-    '  <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#sentry-icon-bg)" stroke="#00ccf0" stroke-opacity="0.28" stroke-width="1.5"/>',
+    '  <rect x="2" y="2" width="116" height="116" rx="26" fill="url(#guard-icon-bg)" stroke="#00ccf0" stroke-opacity="0.28" stroke-width="1.5"/>',
     '  <path d="M60 18 L92 30 V58 C92 78 78 94 60 102 C42 94 28 78 28 58 V30 Z" fill="#091529" fill-opacity="0.72" stroke="#4de2fb" stroke-width="3" stroke-linejoin="round"/>',
     '  <path d="M36 42 A32 32 0 0 1 84 42" fill="none" stroke="#00ccf0" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>',
     '  <circle cx="60" cy="58" r="18" fill="#071222" stroke="#00ccf0" stroke-width="3.6"/>',
@@ -145,7 +145,7 @@ export function renderAppIconSvg(slug) {
   if (key === "ruler") return renderRulerIconSvg();
   if (key === "gauge") return renderGaugeIconSvg();
   if (key === "stage") return renderStageIconSvg();
-  return renderSentryIconSvg();
+  return renderGuardIconSvg();
 }
 
 function renderRulerPreviewSvg() {
@@ -361,9 +361,9 @@ function renderStagePreviewSvg() {
   ].join("\n");
 }
 
-function renderSentryPreviewSvg() {
+function renderGuardPreviewSvg() {
   return [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Sentry security camera and Event Library preview">',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Platenic Guard security camera and Event Library preview">',
     '  <defs>',
     '    <linearGradient id="se-bg" x1="0" y1="0" x2="1" y2="1">',
     '      <stop offset="0%" stop-color="#0b172a"/>',
@@ -422,5 +422,5 @@ export function renderAppPreviewSvg(slug) {
   if (key === "ruler") return renderRulerPreviewSvg();
   if (key === "gauge") return renderGaugePreviewSvg();
   if (key === "stage") return renderStagePreviewSvg();
-  return renderSentryPreviewSvg();
+  return renderGuardPreviewSvg();
 }

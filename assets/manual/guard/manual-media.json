@@ -2,10 +2,10 @@
   "appearance": "dark",
   "assets": [
     {
-      "alt": "Sentry iOS Camera mode armed in dark mode with motion level bar and controls",
+      "alt": "Guard iOS Camera mode armed in dark mode with motion level bar and controls",
       "caption": "Armed Camera mode with live 8-step motion meter and sensitivity control.",
       "files": {
-        "webp": "/assets/manual/sentry/camera-armed.webp"
+        "webp": "/assets/manual/guard/camera-armed.webp"
       },
       "height": 852,
       "id": "camera-armed",
@@ -14,10 +14,10 @@
       "width": 393
     },
     {
-      "alt": "Sentry iOS Camera mode actively recording a clip in dark mode",
+      "alt": "Guard iOS Camera mode actively recording a clip in dark mode",
       "caption": "Active motion-triggered recording saving straight to the local Event Library.",
       "files": {
-        "webp": "/assets/manual/sentry/camera-recording.webp"
+        "webp": "/assets/manual/guard/camera-recording.webp"
       },
       "height": 852,
       "id": "camera-recording",
@@ -26,10 +26,10 @@
       "width": 393
     },
     {
-      "alt": "Sentry iOS Remote mode in dark mode for Bluetooth camera control",
-      "caption": "Remote mode discovers nearby Sentry cameras over Bluetooth LE.",
+      "alt": "Guard iOS Remote mode in dark mode for Bluetooth camera control",
+      "caption": "Remote mode discovers nearby Guard cameras over Bluetooth LE.",
       "files": {
-        "webp": "/assets/manual/sentry/remote-mode.webp"
+        "webp": "/assets/manual/guard/remote-mode.webp"
       },
       "height": 852,
       "id": "remote-mode",
@@ -38,10 +38,10 @@
       "width": 393
     },
     {
-      "alt": "Sentry iOS Settings screen showing trigger, recording, and battery conservation options",
+      "alt": "Guard iOS Settings screen showing trigger, recording, and battery conservation options",
       "caption": "Trigger, Recording Duration, and Battery & Power settings overview.",
       "files": {
-        "webp": "/assets/manual/sentry/settings-battery.webp"
+        "webp": "/assets/manual/guard/settings-battery.webp"
       },
       "height": 852,
       "id": "settings-battery",
@@ -50,10 +50,10 @@
       "width": 393
     },
     {
-      "alt": "Sentry iOS local Event Library displaying recorded Motion and Bluetooth clips",
+      "alt": "Guard iOS local Event Library displaying recorded Motion and Bluetooth clips",
       "caption": "Local in-app Event Library with Motion and Bluetooth filters \u2014 never touches Apple Photos.",
       "files": {
-        "webp": "/assets/manual/sentry/event-library.webp"
+        "webp": "/assets/manual/guard/event-library.webp"
       },
       "height": 852,
       "id": "event-library",
@@ -62,12 +62,12 @@
       "width": 393
     },
     {
-      "alt": "Animated loop of Sentry motion meter triggering a recording and saving a local clip",
+      "alt": "Animated loop of Guard motion meter triggering a recording and saving a local clip",
       "caption": "Motion rising across the trigger threshold, recording, and saving locally.",
       "files": {
-        "mp4": "/assets/manual/sentry/arm-and-motion-trigger.mp4",
-        "poster": "/assets/manual/sentry/arm-and-motion-trigger-poster.webp",
-        "webm": "/assets/manual/sentry/arm-and-motion-trigger.webm"
+        "mp4": "/assets/manual/guard/arm-and-motion-trigger.mp4",
+        "poster": "/assets/manual/guard/arm-and-motion-trigger-poster.webp",
+        "webm": "/assets/manual/guard/arm-and-motion-trigger.webm"
       },
       "fps": 20,
       "frameCount": 80,
@@ -79,6 +79,6 @@
     }
   ],
   "schemaVersion": 1,
-  "slug": "sentry",
-  "uiFingerprint": "e11134e09208e3991afc6b00bffac879f9d2635f60a0c45673091b15474290a5"
+  "slug": "guard",
+  "uiFingerprint": "67ccde36102ab0f1b56262d10449ad2dfb13a4583d2d883be0063658f127a2fd"
 }
