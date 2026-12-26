@@ -185,6 +185,8 @@ test("[CAT-002] APPS registry, lookup, and platform filters match compliance dis
 test("[CAT-002] Ruler copy avoids internal jargon and all apps cover required terms", () => {
   const rulerText = JSON.stringify(getAppBySlug("ruler"));
   assert.match(rulerText, /3D cuboid/i);
+  assert.match(rulerText, /Standard AR Mode/i);
+  assert.match(rulerText, /LiDAR/i);
   assert.match(rulerText, /two-sided/i);
   assert.match(rulerText, /standoff handles/i);
   assert.match(rulerText, /metric/i);
@@ -202,6 +204,13 @@ test("[CAT-002] Ruler copy avoids internal jargon and all apps cover required te
   }
   assert.match(gaugeText, /0–100/);
   assert.match(gaugeText, /UDP.*53/i);
+  assert.match(gaugeText, /UDP\/53 blocked/);
+  assert.match(gaugeText, /sparkline/i);
+  assert.match(gaugeText, /Poll Interval/);
+  assert.match(gaugeText, /10s/);
+  assert.match(gaugeText, /30s/);
+  assert.match(gaugeText, /60s/);
+  assert.match(gaugeText, /Launch at Login/);
   assert.match(gaugeText, /HTTPS HEAD/i);
   assert.match(gaugeText, /popover/i);
   assert.match(gaugeText, /Pause/);
@@ -209,13 +218,13 @@ test("[CAT-002] Ruler copy avoids internal jargon and all apps cover required te
   assert.match(gaugeText, /Refresh/);
 
   const stageText = JSON.stringify(getAppBySlug("stage"));
-  for (const term of ["Platenic Stage Camera", "Eyes", "Hair", "Ears", "Body", "Freeze Frame", "Privacy Cover", "Open Extension Settings"]) {
+  for (const term of ["Platenic Stage Camera", "Eyes", "Hair", "Ears", "Body", "Freeze Frame", "Privacy Cover", "indicator LED", "Open Extension Settings"]) {
     assert.equal(stageText.includes(term), true, `Missing Stage term: ${term}`);
   }
   assert.match(stageText, /virtual audio is not included/i);
 
   const guardText = JSON.stringify(getAppBySlug("guard"));
-  for (const term of ["motion detection", "Bluetooth Low Energy", "BLE", "Remote Mode", "Event Library", "Apple Photos", "Low-Power Dim", "encrypted", "iCloud Backup"]) {
+  for (const term of ["motion detection", "Bluetooth Low Energy", "BLE", "Remote Mode", "Event Library", "Apple Photos", "Low-Power Dim", "encrypted", "iCloud Backup", "2 GB", "250 MB"]) {
     assert.equal(guardText.includes(term), true, `Missing Guard term: ${term}`);
   }
   assert.match(guardText, /motion-extended/i);

@@ -15,3 +15,14 @@
 - [ ] Active OpenSpec change deltas are merged into `openspec/specs/` and archived (if shipping code edits).
 - [ ] `openspec-guard lock --agent "$SPEC_AGENT"` and `openspec-guard verify --strict` pass with zero drift.
 - [ ] `openspec-guard run-tests` passes.
+
+<!-- platenic-commercial-legal-checklist:start -->
+## Commercial, Legal & Licensing Checklist
+
+- [ ] `platenic commercial-check --repo-root .` passes locally
+- [ ] License & IP boundaries preserved (`LICENSE` matches repo role)
+- [ ] Third-party OSS / bundled ML attributions (`THIRD_PARTY_NOTICES.md` + in-app notices) updated if applicable
+- [ ] Privacy manifests (`PrivacyInfo.xcprivacy` on app & extensions), `isExcludedFromBackup`, and outbound host disclosures remain accurate
+- [ ] Security, permissions, `ITSAppUsesNonExemptEncryption`, and no hardcoded `DEVELOPMENT_TEAM` verified
+- [ ] Disclaimers, required URLs (including `/terms`), and Scheme 1 naming remain accurate
+<!-- platenic-commercial-legal-checklist:end -->

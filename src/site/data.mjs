@@ -42,7 +42,7 @@ export const APPS = deepFreeze([
     platformLabel: "iOS 26+",
     category: "Utilities",
     deviceRequirement:
-      "Requires an iPhone Pro or iPad Pro equipped with a LiDAR Scanner running iOS 26 or later.",
+      "An iPhone Pro or iPad Pro with a LiDAR Scanner is recommended for best accuracy. Standard AR Mode is supported on ARKit-capable devices running iOS 26 or later.",
     privacySummary:
       "All camera frames, depth maps, and measurements are processed entirely on-device. Ruler does not track you or collect personal data.",
     status: "In Development",
@@ -94,7 +94,7 @@ export const APPS = deepFreeze([
       {
         question: "Which devices support Ruler?",
         answer:
-          "Ruler requires an iPhone Pro or iPad Pro equipped with a LiDAR Scanner running iOS 26 or later.",
+          "An iPhone Pro or iPad Pro with a LiDAR Scanner is recommended for highest accuracy. Standard AR Mode is supported on ARKit-capable iPhone and iPad models running iOS 26 or later with a wider uncertainty estimate.",
       },
       {
         question: "Why does Ruler ask for camera permission?",
@@ -114,7 +114,7 @@ export const APPS = deepFreeze([
     ],
     manual: {
       intro:
-        "Ruler measures real-world objects as an interactive 3D cuboid on iPhone Pro and iPad Pro with a LiDAR Scanner. Move smoothly around an object, tap to lock dimensions, refine edges with two-sided rulers, and copy formatted results — all strictly on-device.",
+        "Ruler measures real-world objects as an interactive 3D cuboid on iPhone and iPad (iPhone Pro and iPad Pro with a LiDAR Scanner recommended; Standard AR Mode supported on ARKit-capable devices). Move smoothly around an object, tap to lock dimensions, refine edges with two-sided rulers, and copy formatted results — all strictly on-device.",
       sections: [
         {
           id: "overview",
@@ -270,9 +270,9 @@ export const APPS = deepFreeze([
           "Open the menu bar popover to inspect group scores, weighted latency, reachable ratio, and individual DNS and HTTP endpoint details.",
       },
       {
-        title: "Pause, Resume & Refresh Controls",
+        title: "Pause, Resume, Sparkline & Refresh",
         description:
-          "Pause background polling whenever you need, trigger an on-demand Refresh while paused, or open About and Quit directly from the popover.",
+          "Track recent score history with a compact sparkline and last-updated timestamp, choose a 10s, 30s, or 60s poll interval, enable Launch at Login, or pause polling while still running on-demand refreshes.",
       },
       {
         title: "Native macOS Craft",
@@ -410,10 +410,22 @@ export const APPS = deepFreeze([
       ],
       settings: [
         {
+          name: "Poll Interval",
+          options: "10s · 30s · 60s",
+          defaultValue: "10s",
+          description: "Controls how frequently Gauge runs background DNS (UDP 53) and HTTPS HEAD checks.",
+        },
+        {
+          name: "Launch at Login",
+          options: "On · Off",
+          defaultValue: "Off",
+          description: "Automatically starts Gauge in your menu bar when you sign in to your Mac.",
+        },
+        {
           name: "Monitoring State",
           options: "Active · Paused",
           defaultValue: "Active",
-          description: "Pauses or resumes periodic DNS (UDP 53) and HTTPS HEAD diagnostic probes.",
+          description: "Pauses or resumes periodic DNS (UDP 53) and HTTPS HEAD diagnostic probes. When UDP/53 is blocked, Gauge scores using HTTPS and displays a UDP/53 blocked badge.",
         },
         {
           name: "Refresh",
@@ -651,7 +663,7 @@ export const APPS = deepFreeze([
           name: "Privacy Cover",
           options: "On · Off",
           defaultValue: "Off",
-          description: "Replaces the outgoing video stream immediately with a calm standby screen.",
+          description: "Stops the hardware camera (turning off its indicator LED) and replaces the outgoing video stream immediately with a calm standby screen.",
         },
         {
           name: "Virtual Audio",
@@ -917,10 +929,16 @@ export const APPS = deepFreeze([
           description: "Automatically disarms monitoring before battery drains completely.",
         },
         {
+          name: "Storage Budget & Low-Space Guard",
+          options: "500 MB · 1 GB · 2 GB · 5 GB · 10 GB",
+          defaultValue: "2 GB",
+          description: "Automatically prunes oldest clips when the budget is exceeded and pauses recording if free device storage falls below 250 MB.",
+        },
+        {
           name: "Audio Recording",
           options: "On · Off",
           defaultValue: "Off",
-          description: "Opt-in microphone capture; cleanly records video-only if Off or microphone access is denied.",
+          description: "Opt-in microphone capture (permission requested only when enabled); cleanly records video-only if Off or denied.",
         },
       ],
       tips: [
