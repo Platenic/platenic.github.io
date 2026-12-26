@@ -10,6 +10,7 @@ import { APPS, getAppBySlug } from "../src/site/data.mjs";
 import { renderAppIconSvg, renderAppPreviewSvg } from "../src/site/icons.mjs";
 import {
   escapeHtml,
+  renderAppManualPage,
   renderAppPage,
   renderAppPrivacyPage,
   renderAppSupportPage,
@@ -67,15 +68,19 @@ test("[SITE-002] renderHomePage emits filterable app cards and company principle
     'data-platform="ios"',
     'data-platform="macos"',
     'href="/ruler/"',
+    'href="/ruler/manual/"',
     'href="/ruler/privacy/"',
     'href="/ruler/support/"',
     'href="/gauge/"',
+    'href="/gauge/manual/"',
     'href="/gauge/privacy/"',
     'href="/gauge/support/"',
     'href="/stage/"',
+    'href="/stage/manual/"',
     'href="/stage/privacy/"',
     'href="/stage/support/"',
     'href="/sentry/"',
+    'href="/sentry/manual/"',
     'href="/sentry/privacy/"',
     'href="/sentry/support/"',
     "On-Device Privacy",
@@ -94,6 +99,7 @@ test("[SITE-003] renderAppPage renders complete Ruler, Gauge, Stage, and Sentry 
     const html = renderAppPage(slug, { origin: "https://platenic.github.io" });
     assert.ok(html.includes(app.deviceRequirement));
     assert.ok(html.includes(app.privacySummary));
+    assert.ok(html.includes(`href="${app.routes.manual}"`));
     assert.ok(html.includes(`href="${app.routes.privacy}"`));
     assert.ok(html.includes(`href="${app.routes.support}"`));
     assert.ok(html.includes(renderAppIconSvg(slug)), `Missing app icon SVG for ${slug}`);
@@ -116,6 +122,7 @@ test("[SITE-004] Compliance privacy, support, company, and 404 pages satisfy App
 
     const support = renderAppSupportPage(slug, { origin: "https://platenic.github.io" });
     assert.ok(support.includes(app.deviceRequirement));
+    assert.ok(support.includes(`href="${app.routes.manual}"`));
     for (const faq of app.faqs) {
       assert.ok(support.includes(faq.question), `Missing FAQ question: ${faq.question}`);
     }
@@ -144,6 +151,32 @@ test("[SITE-004] Compliance privacy, support, company, and 404 pages satisfy App
   assert.ok(notFound.includes('href="/support/"'));
 });
 
+test("[SITE-006] renderAppManualPage renders TOC, dark-mode media, settings table, and rejects unknown slugs", () => {
+  for (const slug of ["ruler", "gauge", "stage", "sentry"]) {
+    const app = getAppBySlug(slug);
+    const html = renderAppManualPage(slug, { origin: "https://platenic.github.io" });
+    assert.ok(html.includes('aria-label="Manual sections"'));
+    assert.ok(html.includes('<table class="settings-table">'));
+    assert.ok(html.includes('<figure class="manual-figure">'));
+    assert.ok(html.includes("data-manual-video"));
+    for (const attr of ["autoplay", "loop", "muted", "playsinline", "controls", "poster=", "video/webm", "video/mp4"]) {
+      assert.ok(html.includes(attr), `Manual page for ${slug} missing ${attr}`);
+    }
+    for (const section of app.manual.sections) {
+      assert.ok(html.includes(`id="${section.id}"`), `Missing section id ${section.id}`);
+      assert.ok(html.includes(escapeHtml(section.title)), `Missing section title ${section.title}`);
+    }
+    for (const setting of app.manual.settings) {
+      assert.ok(html.includes(escapeHtml(setting.name)), `Missing setting name ${setting.name}`);
+      assert.ok(html.includes(escapeHtml(setting.defaultValue)), `Missing setting default ${setting.defaultValue}`);
+    }
+    assert.ok(html.includes(`href="${app.routes.detail}"`));
+    assert.ok(html.includes(`href="${app.routes.privacy}"`));
+    assert.ok(html.includes(`href="${app.routes.support}"`));
+  }
+  assert.throws(() => renderAppManualPage("nonexistent"), RangeError);
+});
+
 test("[SITE-005] buildSite is deterministic, link-verified, and supports CLI flags", async () => {
   const dirA = mkdtempSync(path.join(tmpdir(), "platenic-site-a-"));
   const dirB = mkdtempSync(path.join(tmpdir(), "platenic-site-b-"));
@@ -153,37 +186,45 @@ test("[SITE-005] buildSite is deterministic, link-verified, and supports CLI fla
     const resA = await buildSite({ outDir: dirA, origin: "https://platenic.github.io/" });
     const resB = await buildSite({ outDir: dirB, origin: "https://platenic.github.io" });
 
-    const expectedFiles = [
+    const expectedCoreFiles = [
       ".nojekyll",
       "404.html",
       "assets/favicon.svg",
       "assets/site.js",
       "assets/styles.css",
       "gauge/index.html",
+      "gauge/manual/index.html",
       "gauge/privacy/index.html",
       "gauge/support/index.html",
       "index.html",
       "privacy/index.html",
       "robots.txt",
       "ruler/index.html",
+      "ruler/manual/index.html",
       "ruler/privacy/index.html",
       "ruler/support/index.html",
       "sentry/index.html",
+      "sentry/manual/index.html",
       "sentry/privacy/index.html",
       "sentry/support/index.html",
       "sitemap.xml",
       "stage/index.html",
+      "stage/manual/index.html",
       "stage/privacy/index.html",
       "stage/support/index.html",
       "support/index.html",
     ];
-    assert.deepEqual(resA.files, expectedFiles);
-    assert.deepEqual(resB.files, expectedFiles);
+    for (const rel of expectedCoreFiles) {
+      assert.ok(resA.files.includes(rel), `Missing core file ${rel}`);
+    }
+    assert.deepEqual(resA.files, resB.files);
+    assert.deepEqual(resA.files, [...resA.files].sort());
+    assert.ok(resA.files.some((f) => f.startsWith("assets/manual/") && f.endsWith(".webp")));
 
-    for (const rel of expectedFiles) {
+    for (const rel of resA.files) {
       assert.equal(
-        readFileSync(path.join(dirA, rel), "utf8"),
-        readFileSync(path.join(dirB, rel), "utf8"),
+        Buffer.compare(readFileSync(path.join(dirA, rel)), readFileSync(path.join(dirB, rel))),
+        0,
         `Non-deterministic output for ${rel}`
       );
     }
@@ -195,13 +236,14 @@ test("[SITE-005] buildSite is deterministic, link-verified, and supports CLI fla
     const sitemap = readFileSync(path.join(dirA, "sitemap.xml"), "utf8");
     assert.equal(sitemap.includes("/404.html"), false);
     const expectedRoutes = ["/", "/privacy/", "/support/", ...APPS.flatMap((a) => Object.values(a.routes))];
+    assert.equal(expectedRoutes.length, 19);
     for (const route of expectedRoutes) {
       assert.ok(sitemap.includes(`<loc>https://platenic.github.io${route}</loc>`), `Sitemap missing ${route}`);
     }
 
-    // Verify all root-relative internal href/src references resolve in dirA
-    const linkPattern = /(?:href|src)="(\/[^"#?]*)"/g;
-    for (const rel of expectedFiles.filter((f) => f.endsWith(".html"))) {
+    // Verify all root-relative internal href/src/poster references resolve in dirA
+    const linkPattern = /(?:href|src|poster)="(\/[^"#?]*)"/g;
+    for (const rel of resA.files.filter((f) => f.endsWith(".html"))) {
       const content = readFileSync(path.join(dirA, rel), "utf8");
       for (const match of content.matchAll(linkPattern)) {
         const target = match[1];
@@ -220,7 +262,7 @@ test("[SITE-005] buildSite is deterministic, link-verified, and supports CLI fla
     );
     const cliRobots = readFileSync(path.join(dirCli, "robots.txt"), "utf8");
     assert.ok(cliRobots.includes("Sitemap: https://platenic.com/sitemap.xml"));
-    for (const rel of expectedFiles) {
+    for (const rel of expectedCoreFiles) {
       assert.equal(existsSync(path.join(dirCli, rel)), true, `CLI build missing ${rel}`);
     }
   } finally {

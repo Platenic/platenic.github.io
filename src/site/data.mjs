@@ -44,6 +44,7 @@ export const APPS = deepFreeze([
     status: "In Development",
     routes: {
       detail: "/ruler/",
+      manual: "/ruler/manual/",
       privacy: "/ruler/privacy/",
       support: "/ruler/support/",
     },
@@ -107,6 +108,126 @@ export const APPS = deepFreeze([
           "Drag any handle along a ruler to contract or expand the 3D box, or focus on Width, Height, or Depth to adjust one axis at a time. Tap Reset Box to return to the original bounds.",
       },
     ],
+    manual: {
+      intro:
+        "Ruler measures real-world objects as an interactive 3D cuboid on iPhone Pro and iPad Pro with a LiDAR Scanner. Move smoothly around an object, tap to lock dimensions, refine edges with two-sided rulers, and copy formatted results — all strictly on-device.",
+      sections: [
+        {
+          id: "overview",
+          title: "1. Scanning & First Measurement",
+          summary:
+            "Point your device toward an object in good lighting. Ruler highlights detected surfaces and prompts you to tap the object you want to measure.",
+          steps: [
+            "Open Ruler and grant Camera permission when prompted; frames stay strictly on-device.",
+            "Hold your device steady at roughly arm's length so the full object fits inside the viewfinder.",
+            "Tap the object once to lock a live 3D cuboid showing width, height, and depth.",
+          ],
+          media: [
+            {
+              id: "scanning-view",
+              kind: "screenshot",
+              alt: "Ruler iOS scanning view in dark mode prompting Tap an object to measure",
+              caption: "Live scanning view highlighting a detected object ready to measure.",
+              files: {
+                webp: "/assets/manual/ruler/scanning-view.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "cuboid",
+          title: "2. Reading the 3D Cuboid & Summary Pill",
+          summary:
+            "Once locked, Ruler projects six perspective rulers around the object with automatic label de-overlapping and ± uncertainty readouts for every axis.",
+          steps: [
+            "Inspect Width, Height, and Depth directly on the glowing cuboid edges as you walk around the object.",
+            "Read the ± uncertainty value next to each measurement to gauge precision at your current distance.",
+            "Tap the W × H × D summary pill at the bottom of the screen to copy formatted dimensions to your clipboard.",
+          ],
+          media: [
+            {
+              id: "measured-cuboid",
+              kind: "screenshot",
+              alt: "Ruler iOS dark-mode view displaying a 3D cuboid with width, height, and depth rulers",
+              caption: "Full 3D cuboid with six perspective rulers, ± uncertainty labels, and summary pill.",
+              files: {
+                webp: "/assets/manual/ruler/measured-cuboid.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "adjustments",
+          title: "3. Axis Focus, Handle Dragging & Unit Toggle",
+          summary:
+            "Fine-tune any dimension by dragging two-sided standoff handles or isolating a single axis. Outer dotted tracks remind you of the original detected bounds.",
+          steps: [
+            "Tap Width, Height, or Depth in the axis selector to focus one dimension and dim the other rulers.",
+            "Drag either standoff handle inward or outward to refine an edge; handles stay legible even on compact spans.",
+            "Toggle Metric or Imperial at the top of the screen at any time, or tap Reset Box to restore original bounds.",
+          ],
+          media: [
+            {
+              id: "axis-focus-adjusted",
+              kind: "screenshot",
+              alt: "Ruler iOS dark-mode view focused on Width with adjusted ruler handles and live readout",
+              caption: "Width axis focused with adjusted bounds, dotted outer tracks, and Reset Box control.",
+              files: {
+                webp: "/assets/manual/ruler/axis-focus-adjusted.webp",
+              },
+            },
+            {
+              id: "handle-drag-and-unit-toggle",
+              kind: "animation",
+              alt: "Animated Ruler walkthrough dragging width handles, toggling units, and copying the dimension summary",
+              caption: "Dragging a ruler handle, switching Metric to Imperial, and copying dimensions.",
+              files: {
+                mp4: "/assets/manual/ruler/handle-drag-and-unit-toggle.mp4",
+                webm: "/assets/manual/ruler/handle-drag-and-unit-toggle.webm",
+                poster: "/assets/manual/ruler/handle-drag-and-unit-toggle-poster.webp",
+              },
+            },
+          ],
+        },
+      ],
+      settings: [
+        {
+          name: "Units (Metric / Imperial)",
+          options: "Metric (mm, cm, m) · Imperial (in, ft)",
+          defaultValue: "Metric",
+          description: "Switches all ruler ticks, ± uncertainty labels, and copied summaries instantly. Saved locally on-device.",
+        },
+        {
+          name: "Axis Focus",
+          options: "All Axes · Width · Height · Depth",
+          defaultValue: "All Axes",
+          description: "Highlights a single dimension and dims neighboring edges to make fine handle adjustments easier.",
+        },
+        {
+          name: "Alternate Selection",
+          options: "Cycle candidate objects",
+          defaultValue: "Primary tap target",
+          description: "Steps through neighboring detected regions when an object overlaps a background surface.",
+        },
+        {
+          name: "Reset Box",
+          options: "One-tap action",
+          defaultValue: "Available when adjusted",
+          description: "Snaps adjusted ruler handles back to the originally measured outer cuboid bounds.",
+        },
+        {
+          name: "Tap-to-Copy Summary",
+          options: "W × H × D clipboard copy",
+          defaultValue: "Enabled",
+          description: "Copies the active formatted dimension summary to the local clipboard with confirmation feedback.",
+        },
+      ],
+      tips: [
+        "Walk slightly to one side before tapping so depth cues cover two visible faces of the object.",
+        "Avoid glossy reflections or direct glare when precision matters — check the ± uncertainty readout on each edge.",
+        "Use Axis Focus whenever handles sit close together on thin boxes or small desktop items.",
+      ],
+    },
   },
   {
     slug: "gauge",
@@ -124,6 +245,7 @@ export const APPS = deepFreeze([
     status: "In Development",
     routes: {
       detail: "/gauge/",
+      manual: "/gauge/manual/",
       privacy: "/gauge/privacy/",
       support: "/gauge/support/",
     },
@@ -187,6 +309,139 @@ export const APPS = deepFreeze([
           "No. Gauge measures only responsiveness to public DNS resolvers and HTTPS health check endpoints, computes everything on-device, and collects no personal data.",
       },
     ],
+    manual: {
+      intro:
+        "Gauge lives quietly in your macOS menu bar and continuously measures DNS (UDP port 53) and HTTPS HEAD responsiveness on a weighted 0–100 scale. Use this guide to read the dial, interpret endpoint breakdowns, and manage polling controls.",
+      sections: [
+        {
+          id: "overview",
+          title: "1. Menu Bar Dial & Popover Overview",
+          summary:
+            "Click the 4-segment speedometer icon in your menu bar to open the live popover. It displays the composite score, quality tier, group summaries, and individual probe latencies.",
+          steps: [
+            "Look at the menu bar dial icon for an at-a-glance status without opening any window.",
+            "Click the dial to reveal overall weighted score (0–100), reachable ratio, and DNS / HTTPS group health.",
+            "Scan per-endpoint rows to spot whether latency comes from DNS resolution or outbound HTTPS.",
+          ],
+          media: [
+            {
+              id: "popover-excellent",
+              kind: "screenshot",
+              alt: "Gauge dark-mode menu bar popover showing Excellent score and healthy DNS and HTTP latencies",
+              caption: "Excellent connection tier (score in the 90s) with active menu bar dial.",
+              files: {
+                webp: "/assets/manual/gauge/popover-excellent.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "scoring",
+          title: "2. Understanding Quality Tiers & Latency",
+          summary:
+            "Gauge combines concurrent DNS (UDP 53) queries and HTTPS HEAD checks into five distinct tiers: Offline, Poor, Fair, Good, and Excellent.",
+          steps: [
+            "Excellent (90–100) and Good (70–89) indicate crisp responsiveness for video calls and browsing.",
+            "Fair (45–69) highlights elevated round-trip times or partial endpoint timeouts with amber warning markers.",
+            "Poor (1–44) and Offline (0) indicate heavy packet loss, captive portals, or no active route.",
+          ],
+          media: [
+            {
+              id: "popover-fair",
+              kind: "screenshot",
+              alt: "Gauge dark-mode menu bar popover showing Fair score with warning indicators and timed-out endpoints",
+              caption: "Fair tier highlighting elevated latency and endpoint timeouts.",
+              files: {
+                webp: "/assets/manual/gauge/popover-fair.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "controls",
+          title: "3. Pause, Resume & On-Demand Refresh",
+          summary:
+            "Use the footer controls inside the popover to suspend background polling when tethering or conserving battery, and trigger one-off checks whenever you want.",
+          steps: [
+            "Click Pause to stop automatic polling; the dial displays an offline slash indicator.",
+            "While paused, click Refresh to run a single diagnostic cycle without resuming background checks.",
+            "Click Resume to restore continuous live monitoring, or open About for version info and this manual.",
+          ],
+          media: [
+            {
+              id: "popover-offline",
+              kind: "screenshot",
+              alt: "Gauge dark-mode menu bar popover showing Offline paused state with Resume and Refresh controls",
+              caption: "Offline and paused state with offline dial slash and recovery actions.",
+              files: {
+                webp: "/assets/manual/gauge/popover-offline.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "dial",
+          title: "4. Live Tier Transitions",
+          summary:
+            "Watch how the menu bar speedometer icon and popover transition smoothly as network conditions shift between Excellent, Fair, Offline (Paused), and recovery.",
+          steps: [
+            "Filled arc segments map directly to the active quality tier from 1 to 4 segments.",
+            "When paused or completely disconnected, the dial switches cleanly to the slashed offline symbol.",
+            "Tabular numerals keep every score and millisecond readout steady without layout jitter.",
+          ],
+          media: [
+            {
+              id: "tier-transition",
+              kind: "animation",
+              alt: "Animated loop of Gauge menu bar dial and popover transitioning across connection quality tiers",
+              caption: "Live dial transitions across Excellent, Fair, Offline (Paused), and recovery.",
+              files: {
+                mp4: "/assets/manual/gauge/tier-transition.mp4",
+                webm: "/assets/manual/gauge/tier-transition.webm",
+                poster: "/assets/manual/gauge/tier-transition-poster.webp",
+              },
+            },
+          ],
+        },
+      ],
+      settings: [
+        {
+          name: "Monitoring State",
+          options: "Active · Paused",
+          defaultValue: "Active",
+          description: "Pauses or resumes periodic DNS (UDP 53) and HTTPS HEAD diagnostic probes.",
+        },
+        {
+          name: "Refresh",
+          options: "One-time probe action",
+          defaultValue: "Available anytime",
+          description: "Runs an immediate fresh check across configured DNS and HTTPS endpoints, including while paused.",
+        },
+        {
+          name: "Endpoint Groups",
+          options: "DNS (UDP 53) · HTTPS HEAD",
+          defaultValue: "Both enabled",
+          description: "Separately scores name resolution and HTTP reachability to isolate local DNS issues from uplink latency.",
+        },
+        {
+          name: "About Gauge",
+          options: "Modal sheet",
+          defaultValue: "Menu bar popover",
+          description: "Shows version, privacy summary, and quick links to the portfolio, Support, Privacy Policy, and User Manual.",
+        },
+        {
+          name: "Quit Gauge",
+          options: "Menu action",
+          defaultValue: "Popover footer",
+          description: "Stops all probes cleanly and removes the icon from your menu bar.",
+        },
+      ],
+      tips: [
+        "If DNS looks healthy while HTTPS times out, check for a captive portal, VPN rule, or firewall prompt.",
+        "Pause monitoring on metered hotspots and tap Refresh only when you want to verify connectivity.",
+        "The template menu bar icon adapts automatically to light, dark, and tinted macOS menu bars.",
+      ],
+    },
   },
   {
     slug: "stage",
@@ -204,6 +459,7 @@ export const APPS = deepFreeze([
     status: "In Development",
     routes: {
       detail: "/stage/",
+      manual: "/stage/manual/",
       privacy: "/stage/privacy/",
       support: "/stage/support/",
     },
@@ -267,6 +523,145 @@ export const APPS = deepFreeze([
           "No video ever leaves your Mac — everything runs strictly on-device. Stage v1 focuses solely on the virtual camera; virtual audio is not included.",
       },
     ],
+    manual: {
+      intro:
+        "Stage turns your Mac webcam into Platenic Stage Camera with independent, on-device virtual overlays for Eyes, Hair, Ears, and Body. Configure looks in Stage Studio, then flip overlays, Freeze Frame, or Privacy Cover straight from the menu bar.",
+      sections: [
+        {
+          id: "overview",
+          title: "1. Stage Studio & Virtual Camera Setup",
+          summary:
+            "Stage Studio pairs a live 16:9 preview with an inspector sidebar so you can dial in each body-part overlay before joining a call.",
+          steps: [
+            "Open Stage Studio, grant Camera permission, and select your physical webcam (Stage excludes its own virtual output to prevent feedback loops).",
+            "Click Enable Virtual Camera and approve the extension under System Settings → General → Login Items & Extensions.",
+            "Choose Platenic Stage Camera as your video source in FaceTime, Zoom, Teams, Google Meet, Discord, or OBS.",
+          ],
+          media: [
+            {
+              id: "studio-overlays",
+              kind: "screenshot",
+              alt: "Stage macOS studio window in dark mode with active virtual camera overlays and inspector controls",
+              caption: "Stage Studio with independent Eyes, Ears, and Body overlays active.",
+              files: {
+                webp: "/assets/manual/stage/studio-overlays.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "controls",
+          title: "2. Privacy Cover, Freeze Frame & Mirror",
+          summary:
+            "Step away from a meeting cleanly using the one-click Privacy Cover standby frame, or hold a single frame without pausing the call.",
+          steps: [
+            "Toggle Mirror Horizontal to match natural self-view orientation during calls.",
+            "Engage Freeze Frame to hold the current composited frame on screen while adjusting your desk or lighting.",
+            "Enable Privacy Cover to replace the live feed immediately with the calm Platenic standby slate.",
+          ],
+          media: [
+            {
+              id: "studio-privacy-cover",
+              kind: "screenshot",
+              alt: "Stage macOS studio window in dark mode showing Privacy Cover active",
+              caption: "One-click Privacy Cover standby screen for stepping away from a call.",
+              files: {
+                webp: "/assets/manual/stage/studio-privacy-cover.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "menubar",
+          title: "3. Menu Bar Quick Controls",
+          summary:
+            "Keep Stage Studio tucked out of the way during calls and switch overlays, Freeze Frame, or Privacy Cover straight from the menu bar popover.",
+          steps: [
+            "Click the Stage viewfinder icon in the macOS menu bar to open quick controls.",
+            "Toggle Eyes, Hair, Ears, or Body independently without switching away from your video call window.",
+            "Click Reset All Overlays to return instantly to an unstyled camera feed.",
+          ],
+          media: [
+            {
+              id: "menubar-quick-controls",
+              kind: "screenshot",
+              alt: "Stage macOS menu bar quick-toggle popover in dark mode",
+              caption: "Menu bar popover for instant Freeze Frame, Privacy Cover, and overlay toggles.",
+              files: {
+                webp: "/assets/manual/stage/menubar-quick-controls.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "overlays",
+          title: "4. Mixing Independent Part Overlays",
+          summary:
+            "Each body part has its own enable switch, style catalog, color tint preset, and intensity slider so changes never interfere across parts.",
+          steps: [
+            "Enable only the parts you want — for example, subtle Eyes tinting with Hair and Ears turned off.",
+            "Adjust the intensity slider to blend overlays naturally with your lighting and camera angle.",
+            "Watch how Privacy Cover and Freeze Frame override the live stream instantaneously when needed.",
+          ],
+          media: [
+            {
+              id: "overlay-switching",
+              kind: "animation",
+              alt: "Animated Stage studio walkthrough toggling Eyes, Hair, Ears, Body overlays, Freeze Frame, and Privacy Cover",
+              caption: "Switching body-part overlays, engaging Freeze Frame, and toggling Privacy Cover.",
+              files: {
+                mp4: "/assets/manual/stage/overlay-switching.mp4",
+                webm: "/assets/manual/stage/overlay-switching.webm",
+                poster: "/assets/manual/stage/overlay-switching-poster.webp",
+              },
+            },
+          ],
+        },
+      ],
+      settings: [
+        {
+          name: "Input Camera",
+          options: "Connected physical Mac cameras",
+          defaultValue: "System default webcam",
+          description: "Selects the capture device. Platenic Stage Camera is automatically excluded to prevent loops.",
+        },
+        {
+          name: "Eyes / Hair / Ears / Body",
+          options: "Independent toggle, style, color tint, intensity (0–100%)",
+          defaultValue: "Off",
+          description: "Applies independent per-part overlays without affecting any other region.",
+        },
+        {
+          name: "Mirror Horizontal",
+          options: "On · Off",
+          defaultValue: "On",
+          description: "Flips both the Studio preview and virtual camera frame horizontally for natural self-view.",
+        },
+        {
+          name: "Freeze Frame",
+          options: "On · Off",
+          defaultValue: "Off",
+          description: "Holds the current composited output frame until released.",
+        },
+        {
+          name: "Privacy Cover",
+          options: "On · Off",
+          defaultValue: "Off",
+          description: "Replaces the outgoing video stream immediately with a calm standby screen.",
+        },
+        {
+          name: "Virtual Audio",
+          options: "Not included in v1",
+          defaultValue: "—",
+          description: "Stage v1 handles video only; continue using your Mac's microphone input in call apps.",
+        },
+      ],
+      tips: [
+        "If Platenic Stage Camera does not appear in a call app, restart that app after approving the extension in System Settings.",
+        "Good front lighting stabilizes face and body tracking and keeps overlays locked smoothly as you move.",
+        "Every preference is saved locally on your Mac; Stage never uploads video or tracks usage.",
+      ],
+    },
   },
   {
     slug: "sentry",
@@ -284,6 +679,7 @@ export const APPS = deepFreeze([
     status: "In Development",
     routes: {
       detail: "/sentry/",
+      manual: "/sentry/manual/",
       privacy: "/sentry/privacy/",
       support: "/sentry/support/",
     },
@@ -347,6 +743,187 @@ export const APPS = deepFreeze([
           "Sentry gracefully falls back to recording video-only clips without interrupting motion detection or Bluetooth triggers.",
       },
     ],
+    manual: {
+      intro:
+        "Sentry turns an iPhone or iPad into a private, on-device security camera triggered by camera motion detection or Bluetooth Low Energy (BLE). Recorded clips remain exclusively inside the in-app Event Library — never Apple Photos and never in the cloud.",
+      sections: [
+        {
+          id: "camera",
+          title: "1. Camera Mode, Motion Meter & Arming",
+          summary:
+            "Stay in Camera mode to arm your device, watch the live 8-step motion meter against the active trigger threshold, and monitor recording state at a glance.",
+          steps: [
+            "Position your iPhone or iPad on a steady surface and pick front or rear camera with the camera switch button.",
+            "Choose Motion sensitivity (Low, Medium, or High) and review the amber threshold bar inside the 8-step motion meter.",
+            "Tap Arm to start the arming delay countdown; once armed, Sentry records automatically when motion crosses the threshold.",
+          ],
+          media: [
+            {
+              id: "camera-armed",
+              kind: "screenshot",
+              alt: "Sentry iOS Camera mode armed in dark mode with motion level bar and controls",
+              caption: "Armed Camera mode with live 8-step motion meter and sensitivity control.",
+              files: {
+                webp: "/assets/manual/sentry/camera-armed.webp",
+              },
+            },
+            {
+              id: "camera-recording",
+              kind: "screenshot",
+              alt: "Sentry iOS Camera mode actively recording a clip in dark mode",
+              caption: "Active motion-triggered recording saving straight to the local Event Library.",
+              files: {
+                webp: "/assets/manual/sentry/camera-recording.webp",
+              },
+            },
+            {
+              id: "arm-and-motion-trigger",
+              kind: "animation",
+              alt: "Animated loop of Sentry motion meter triggering a recording and saving a local clip",
+              caption: "Motion rising across the trigger threshold, recording, and saving locally.",
+              files: {
+                mp4: "/assets/manual/sentry/arm-and-motion-trigger.mp4",
+                webm: "/assets/manual/sentry/arm-and-motion-trigger.webm",
+                poster: "/assets/manual/sentry/arm-and-motion-trigger-poster.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "remote",
+          title: "2. Remote Mode & Bluetooth LE Triggers",
+          summary:
+            "Switch a second iPhone or iPad to Remote Mode — or pair a compatible BLE trigger button — to arm, disarm, trigger recordings, and check live camera status.",
+          steps: [
+            "Select Remote in the top mode switcher on your controller device.",
+            "Pick a nearby Sentry camera discovered over Bluetooth Low Energy to view arm state, motion trigger status, and local clip count.",
+            "Use Trigger Record, Disarm, or Reconnect directly over BLE without Wi-Fi or cloud accounts.",
+          ],
+          media: [
+            {
+              id: "remote-mode",
+              kind: "screenshot",
+              alt: "Sentry iOS Remote mode in dark mode for Bluetooth camera control",
+              caption: "Remote mode discovers nearby Sentry cameras over Bluetooth LE.",
+              files: {
+                webp: "/assets/manual/sentry/remote-mode.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "settings",
+          title: "3. Triggers, Recording & Battery Settings",
+          summary:
+            "Balance detection responsiveness and unattended battery life by tuning motion sensitivity, fixed or motion-extended clip duration, and power-saving options.",
+          steps: [
+            "Enable Motion Trigger, Bluetooth Trigger, or both depending on how you deploy the camera.",
+            "Select Fixed duration (5–300 s) or Motion-Extended recording with configurable base/max length, arming delay, and cooldown.",
+            "Turn on Low-Power BLE Standby, Proximity Screen-Off, and Auto-Disarm Battery Guard for long unattended sessions.",
+          ],
+          media: [
+            {
+              id: "settings-battery",
+              kind: "screenshot",
+              alt: "Sentry iOS Settings screen showing trigger, recording, and battery conservation options",
+              caption: "Trigger, Recording Duration, and Battery & Power settings overview.",
+              files: {
+                webp: "/assets/manual/sentry/settings-battery.webp",
+              },
+            },
+          ],
+        },
+        {
+          id: "library",
+          title: "4. Local In-App Event Library",
+          summary:
+            "Every recorded clip stays sandboxed inside Sentry's Event Library. Filter by Motion or Bluetooth trigger, review inline, export selectively via the system share sheet, or prune automatically.",
+          steps: [
+            "Open Library from the bottom control bar to browse saved clips chronologically.",
+            "Filter by All, Motion, or Bluetooth to locate specific events quickly.",
+            "Share or delete clips individually — Sentry never requests access to Apple Photos.",
+          ],
+          media: [
+            {
+              id: "event-library",
+              kind: "screenshot",
+              alt: "Sentry iOS local Event Library displaying recorded Motion and Bluetooth clips",
+              caption: "Local in-app Event Library with Motion and Bluetooth filters — never touches Apple Photos.",
+              files: {
+                webp: "/assets/manual/sentry/event-library.webp",
+              },
+            },
+          ],
+        },
+      ],
+      settings: [
+        {
+          name: "Motion Trigger",
+          options: "On · Off",
+          defaultValue: "On",
+          description: "Enables real-time on-device frame differencing with warmup frames and spike debouncing.",
+        },
+        {
+          name: "Motion Sensitivity",
+          options: "Low · Medium · High",
+          defaultValue: "Medium",
+          description: "Adjusts the trigger threshold marker on the live 8-step motion meter.",
+        },
+        {
+          name: "Bluetooth Trigger",
+          options: "On · Off",
+          defaultValue: "On",
+          description: "Listens for paired BLE buttons and Remote Mode commands (overrides cooldown for manual triggers).",
+        },
+        {
+          name: "Recording Mode & Duration",
+          options: "Fixed (5–300 s) · Motion-Extended",
+          defaultValue: "Motion-Extended (15 s / 120 s)",
+          description: "Controls whether clips stop after a fixed length or keep extending while motion continues.",
+        },
+        {
+          name: "Arming Delay & Cooldown",
+          options: "Configurable seconds",
+          defaultValue: "5 s delay · 10 s cooldown",
+          description: "Gives you time to leave the frame before arming and avoids rapid back-to-back motion triggers.",
+        },
+        {
+          name: "Monitoring Rate",
+          options: "Low · Balanced · Responsive (fps)",
+          defaultValue: "4 fps",
+          description: "Controls how frequently frames are sampled while armed to balance battery life and responsiveness.",
+        },
+        {
+          name: "Low-Power BLE Standby",
+          options: "On · Off",
+          defaultValue: "On",
+          description: "Suspends the camera feed when only Bluetooth triggers are active to reduce power draw.",
+        },
+        {
+          name: "Proximity Screen-Off & Stealth Dim",
+          options: "On · Off",
+          defaultValue: "On",
+          description: "Dims the screen while armed (double-tap to wake) and powers down display output when covered.",
+        },
+        {
+          name: "Auto-Disarm Battery Guard",
+          options: "Configurable % threshold",
+          defaultValue: "15%",
+          description: "Automatically disarms monitoring before battery drains completely.",
+        },
+        {
+          name: "Audio Recording",
+          options: "On · Off",
+          defaultValue: "On (video-only fallback)",
+          description: "Captures microphone audio when granted; cleanly records video-only if microphone access is denied.",
+        },
+      ],
+      tips: [
+        "For long unattended runs, turn on Airplane Mode with Bluetooth enabled and iOS Low Power Mode.",
+        "Use Stealth Dim with a double-tap wake gesture so the screen stays inconspicuous overnight.",
+        "Export important clips via the share sheet — uninstalling Sentry removes its sandboxed Event Library.",
+      ],
+    },
   },
 ]);
 

@@ -43,6 +43,11 @@ test("[UI-001] DESIGN_TOKENS and stylesheet match PlatenicDesignSystem values an
     "backdrop-filter",
     "focus-visible",
     "tabular-nums",
+    ".manual-layout",
+    ".manual-toc",
+    ".manual-media-frame",
+    ".manual-video",
+    ".settings-table",
     "@media (max-width:",
     "prefers-reduced-motion: reduce",
   ]) {
@@ -133,6 +138,12 @@ function runClientInMockDom(selectors, options = {}) {
       }
       return 1;
     },
+    matchMedia:
+      options.reducedMotion === undefined
+        ? undefined
+        : (query) => ({
+            matches: query === "(prefers-reduced-motion: reduce)" && options.reducedMotion === true,
+          }),
     Promise,
   };
   sandbox.window = sandbox;
@@ -235,4 +246,38 @@ test("[UI-003] Mobile nav drawer handles toggle/Escape and copy email updates UI
   assert.deepEqual(env.clipboardWrites, ["support@platenic.com"]);
   assert.equal(copyBtn.textContent, "Copied");
   assert.equal(feedbackEl.textContent, "Copied support@platenic.com");
+});
+
+test("[UI-004] Manual videos pause automatically under prefers-reduced-motion", () => {
+  function makeMockVideo() {
+    let paused = 0;
+    const removed = [];
+    return {
+      get paused() {
+        return paused;
+      },
+      removed,
+      pause() {
+        paused += 1;
+      },
+      removeAttribute(attr) {
+        removed.push(attr);
+      },
+    };
+  }
+
+  const reducedVideo = makeMockVideo();
+  runClientInMockDom({ "[data-manual-video]": [reducedVideo] }, { reducedMotion: true });
+  assert.equal(reducedVideo.paused, 1);
+  assert.deepEqual(reducedVideo.removed, ["autoplay"]);
+
+  const normalVideo = makeMockVideo();
+  runClientInMockDom({ "[data-manual-video]": [normalVideo] }, { reducedMotion: false });
+  assert.equal(normalVideo.paused, 0);
+  assert.deepEqual(normalVideo.removed, []);
+
+  const noMatchMediaVideo = makeMockVideo();
+  runClientInMockDom({ "[data-manual-video]": [noMatchMediaVideo] });
+  assert.equal(noMatchMediaVideo.paused, 0);
+  assert.deepEqual(noMatchMediaVideo.removed, []);
 });

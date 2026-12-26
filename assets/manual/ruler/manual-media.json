@@ -1,0 +1,60 @@
+{
+  "appearance": "dark",
+  "assets": [
+    {
+      "alt": "Ruler iOS scanning view in dark mode prompting Tap an object to measure",
+      "caption": "Live scanning view highlighting a detected object ready to measure.",
+      "files": {
+        "webp": "/assets/manual/ruler/scanning-view.webp"
+      },
+      "height": 852,
+      "id": "scanning-view",
+      "kind": "screenshot",
+      "sectionId": "overview",
+      "width": 393
+    },
+    {
+      "alt": "Ruler iOS dark-mode view displaying a 3D cuboid with width, height, and depth rulers",
+      "caption": "Full 3D cuboid with six perspective rulers, \u00b1 uncertainty labels, and summary pill.",
+      "files": {
+        "webp": "/assets/manual/ruler/measured-cuboid.webp"
+      },
+      "height": 852,
+      "id": "measured-cuboid",
+      "kind": "screenshot",
+      "sectionId": "cuboid",
+      "width": 393
+    },
+    {
+      "alt": "Ruler iOS dark-mode view focused on Width with adjusted ruler handles and live readout",
+      "caption": "Width axis focused with adjusted bounds, dotted outer tracks, and Reset Box control.",
+      "files": {
+        "webp": "/assets/manual/ruler/axis-focus-adjusted.webp"
+      },
+      "height": 852,
+      "id": "axis-focus-adjusted",
+      "kind": "screenshot",
+      "sectionId": "adjustments",
+      "width": 393
+    },
+    {
+      "alt": "Animated Ruler walkthrough dragging width handles, toggling units, and copying the dimension summary",
+      "caption": "Dragging a ruler handle, switching Metric to Imperial, and copying dimensions.",
+      "files": {
+        "mp4": "/assets/manual/ruler/handle-drag-and-unit-toggle.mp4",
+        "poster": "/assets/manual/ruler/handle-drag-and-unit-toggle-poster.webp",
+        "webm": "/assets/manual/ruler/handle-drag-and-unit-toggle.webm"
+      },
+      "fps": 20,
+      "frameCount": 80,
+      "height": 852,
+      "id": "handle-drag-and-unit-toggle",
+      "kind": "animation",
+      "sectionId": "adjustments",
+      "width": 393
+    }
+  ],
+  "schemaVersion": 1,
+  "slug": "ruler",
+  "uiFingerprint": "49627f76804a6071a98ab380905ae5a59fc6c7af68caf7ae3ef301c88020e5ff"
+}

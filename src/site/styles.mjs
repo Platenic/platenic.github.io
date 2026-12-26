@@ -875,6 +875,173 @@ main {
   line-height: 1;
 }
 
+/* User Manual pages */
+.manual-header {
+  max-width: 78ch;
+}
+
+.manual-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-lg);
+}
+
+.manual-toc {
+  position: sticky;
+  top: 88px;
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+}
+
+.manual-toc h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.manual-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.manual-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: var(--space-xxs) var(--space-sm);
+  border-radius: var(--radius-chip);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.manual-toc a:hover {
+  background: var(--bg-pill);
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+
+.manual-content {
+  display: grid;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.manual-section {
+  padding: 28px;
+  border-radius: var(--radius-modal);
+  scroll-margin-top: 88px;
+}
+
+.manual-section h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.manual-summary {
+  margin: 0 0 var(--space-md);
+  color: var(--text-secondary);
+}
+
+.manual-steps {
+  margin: 0 0 var(--space-lg);
+  padding-left: 1.35rem;
+  color: var(--text-primary);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.manual-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.manual-media-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.manual-figure {
+  margin: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.manual-media-frame {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: var(--hairline) solid var(--border-hairline);
+  background: #060b14;
+  box-shadow: var(--shadow-soft);
+}
+
+.manual-media-frame img,
+.manual-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.manual-figure figcaption {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.settings-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.settings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.settings-table th,
+.settings-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-md);
+  border-bottom: var(--hairline) solid var(--border-hairline);
+}
+
+.settings-table thead th {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.settings-table tbody th {
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.settings-table tbody td {
+  color: var(--text-secondary);
+}
+
+.settings-table tbody tr:last-child th,
+.settings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 64px;
@@ -917,6 +1084,14 @@ main {
     grid-template-columns: 1fr;
   }
 
+  .manual-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .manual-toc {
+    position: static;
+  }
+
   .features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -939,6 +1114,10 @@ main {
   .info-grid,
   .features-grid {
     grid-template-columns: 1fr;
+  }
+
+  .settings-table tbody th {
+    white-space: normal;
   }
 
   .nav-toggle {

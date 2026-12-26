@@ -4,26 +4,28 @@
     "openspec/specs/design-and-interactivity/spec.md": {
       "code": {
         "src/site/client.mjs": {
-          "sha256": "2eb6da6b4b79abaf3c112284ff3a71defe2044a35449b4831a449553e0317221"
+          "sha256": "efc5cb6344452494c2141516379b33d20503742f146d0e169c709d940df0d51a"
         },
         "src/site/styles.mjs": {
-          "sha256": "81fadd9b7c17f60e67b48c0f9df84c4d6d40741fa0e0ba340760f3dbab9238a2"
+          "sha256": "50a6bea649c89af19586c7a5967685740cd87d61b35e57b15e608e4b73133ec8"
         }
       },
       "generated_by": "gemini",
       "requirements": [
         "UI-001",
         "UI-002",
-        "UI-003"
+        "UI-003",
+        "UI-004"
       ],
-      "spec_sha256": "9f3c5fc233ed488f6713089be0c4e21c89a668ece48f70c4756fe9d5de3ce51c",
+      "spec_sha256": "84c009281073f8df75a97347b85a154edc7feed27bedbcef8c6e22cc975cab0b",
       "tests": {
         "tests/design-and-interactivity.test.mjs": {
-          "sha256": "ab48af94154f6ec2762cb6a33f631cded43255232aeda849d65b2c39a4cb3d5b",
+          "sha256": "d9765337ae43ee1046ae75ebadabf7e2da6a47497f4cbddfa6d235c57f22e9b9",
           "traced_requirements": [
             "UI-001",
             "UI-002",
-            "UI-003"
+            "UI-003",
+            "UI-004"
           ]
         }
       }
@@ -31,22 +33,22 @@
     "openspec/specs/portfolio-catalog/spec.md": {
       "code": {
         "src/site/data.mjs": {
-          "sha256": "151690fec5792dfb698180072f570683b528c83c11677a57b8ea90e8159b36e1"
+          "sha256": "1a8f5db408444bb0207a97e3d8c7bbdaf7cb9bb383c362c42d626b4026a3f269"
         },
         "src/site/icons.mjs": {
           "sha256": "371a63a520a2698ee2974f7f172489ccaaf66c6bf1bd9a145c01c28353d44782"
         }
       },
-      "generated_by": "antigravity",
+      "generated_by": "gemini",
       "requirements": [
         "CAT-001",
         "CAT-002",
         "CAT-003"
       ],
-      "spec_sha256": "769eda46200a4802181473b785caa251dba3d99882a5b396a5c034c97ce03e4d",
+      "spec_sha256": "709227f47bbf2985b961e73d2f0d6dbbab998ff81b063507fd932cc3753d563e",
       "tests": {
         "tests/portfolio-catalog.test.mjs": {
-          "sha256": "9f8e102473ab48131022192eef8729098497b2c49aece75784279c7b8bbbc17d",
+          "sha256": "0f6d7e8a781450d7413989c8d6a9a0e53456a26453509f9117c622d909b7dc20",
           "traced_requirements": [
             "CAT-001",
             "CAT-002",
@@ -58,30 +60,32 @@
     "openspec/specs/static-site-generator/spec.md": {
       "code": {
         "src/site/build.mjs": {
-          "sha256": "3825563dfb5eba895891f4a33664bd24887539bc9832087fdbc250ba4d9b4714"
+          "sha256": "64f96b985e74764a369f27e0ede1df27f3342b464c5a7f6d2b697ce896503b28"
         },
         "src/site/render.mjs": {
-          "sha256": "ff38ffaebf423f5853f9daad8b46272cec5519edfa9eed2ea4d6a299e66c3bdb"
+          "sha256": "0acdab4017fad206c1c6fe212b09e97410ab8bb24156823b38e7752dee8dc091"
         }
       },
-      "generated_by": "antigravity",
+      "generated_by": "gemini",
       "requirements": [
         "SITE-001",
         "SITE-002",
         "SITE-003",
         "SITE-004",
-        "SITE-005"
+        "SITE-005",
+        "SITE-006"
       ],
-      "spec_sha256": "50edbab10bf9a5179094a910adbe2cc6d53bcc84bc6a0747c7d510a2fc7fd47c",
+      "spec_sha256": "8d16b050aefa3003322eb2c6135408b1b1a49275a27807e311d12193e390157d",
       "tests": {
         "tests/static-site-generator.test.mjs": {
-          "sha256": "a001f26fe8b29763314676d24b168ed0b58fc24b0af27f2f59dc99e39dbae1d2",
+          "sha256": "832abbffee45fc55ce976f33888542e75dad0d911e2a356b274a9797a9af895b",
           "traced_requirements": [
             "SITE-001",
             "SITE-002",
             "SITE-003",
             "SITE-004",
-            "SITE-005"
+            "SITE-005",
+            "SITE-006"
           ]
         }
       }
